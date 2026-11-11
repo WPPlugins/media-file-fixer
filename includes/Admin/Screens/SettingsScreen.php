@@ -1,0 +1,182 @@
+<?php
+/**
+ * Settings screen.
+ *
+ * @package MediaFileFixer
+ */
+
+namespace MediaFileFixer\Admin\Screens;
+
+use MediaFileFixer\Admin\Pages;
+use MediaFileFixer\Admin\UpgradePrompts;
+use MediaFileFixer\Admin\ViewRenderer;
+use MediaFileFixer\Core\Settings;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Settings form. Saves through the REST settings endpoint (settings.js).
+ */
+final class SettingsScreen extends AbstractScreen {
+
+	/**
+	 * Settings repository.
+	 *
+	 * @var Settings
+	 */
+	private $settings;
+
+	/**
+	 * Upgrade prompts.
+	 *
+	 * @var UpgradePrompts
+	 */
+	private $upgrade_prompts;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param ViewRenderer   $renderer        Template renderer.
+	 * @param Settings       $settings        Settings repository.
+	 * @param UpgradePrompts $upgrade_prompts Upgrade prompts.
+	 */
+	public function __construct( ViewRenderer $renderer, Settings $settings, UpgradePrompts $upgrade_prompts ) {
+		parent::__construct( $renderer );
+		$this->settings        = $settings;
+		$this->upgrade_prompts = $upgrade_prompts;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function id(): string {
+		return 'settings';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function slug(): string {
+		return Pages::SETTINGS;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function page_title(): string {
+		return __( 'Settings — Media File Fixer', 'media-file-fixer' );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function menu_title(): string {
+		return __( 'Settings', 'media-file-fixer' );
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param array<string, mixed> $data Screen state.
+	 */
+	protected function template( array $data ): string {
+		return 'screens/settings';
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	protected function data(): array {
+		return array(
+			'settings' => $this->settings->all(),
+		);
+	}
+
+	/**
+	 * {@inheritDoc}
+	 *
+	 * @param array<string, mixed> $data Screen state.
+	 */
+	protected function present( array $data ): array {
+		$values = $this->settings->sanitize( (array) $data['settings'] );
+		$schema = $this->settings->schema();
+		$pro    = $this->upgrade_prompts->enabled();
+
+		$general = array();
+
+		if ( $pro ) {
+			$general[] = array(
+				'type'        => 'pro-select',
+				'id'          => 'scan_schedule',
+				'label'       => __( 'Scan Schedule', 'media-file-fixer' ),
+				'value_label' => __( 'Manual scans only', 'media-file-fixer' ),
+				'description' => __( 'Scheduled scans are available in Media File Fixer Pro.', 'media-file-fixer' ),
+			);
+			$general[] = array(
+				'type'        => 'pro-toggle',
+				'id'          => 'email_notifications',
+				'label'       => __( 'Email Notifications', 'media-file-fixer' ),
+				'description' => __( 'Get notified when new issues are found. Available in Media File Fixer Pro.', 'media-file-fixer' ),
+			);
+		}
+
+		foreach ( array( Settings::EXTERNAL_CHECKS, 'check_thumbnails' ) as $key ) {
+			$general[] = $this->toggle( $key, $schema[ $key ], $values[ $key ] );
+		}
+
+		/*
+		 * "Auto-suggest Replacements" is deliberately absent: nothing reads it until the candidate
+		 * matcher exists, and a released product should not ship a switch that does nothing — not even
+		 * a disabled one promising "Soon" (Phase 9 UI audit, ADR-012). The key stays in the settings
+		 * schema, so the feature can turn it on later without a migration.
+		 */
+
+		$advanced = array();
+
+		foreach ( array( 'debug_logging', 'delete_data_on_uninstall' ) as $key ) {
+			$advanced[] = $this->toggle( $key, $schema[ $key ], $values[ $key ] );
+		}
+
+		return array(
+			'title'       => __( 'Settings', 'media-file-fixer' ),
+			'subtitle'    => __( 'Configure how Media File Fixer scans and manages your media files.', 'media-file-fixer' ),
+			'pricing_url' => $this->upgrade_prompts->pricing_url(),
+			'save_label'  => __( 'Save Settings', 'media-file-fixer' ),
+			'sections'    => array(
+				array(
+					'id'     => 'general',
+					'label'  => __( 'General', 'media-file-fixer' ),
+					'title'  => __( 'General Settings', 'media-file-fixer' ),
+					'icon'   => 'settings',
+					'fields' => $general,
+				),
+				array(
+					'id'     => 'advanced',
+					'label'  => __( 'Advanced', 'media-file-fixer' ),
+					'title'  => __( 'Advanced Settings', 'media-file-fixer' ),
+					'icon'   => 'sliders',
+					'fields' => $advanced,
+				),
+			),
+		);
+	}
+
+	/**
+	 * Toggle field presentation.
+	 *
+	 * @param string               $key        Setting key.
+	 * @param array<string, mixed> $definition Schema definition.
+	 * @param mixed                $value      Current value.
+	 * @return array<string, mixed>
+	 */
+	private function toggle( string $key, array $definition, $value ): array {
+		return array(
+			'type'        => 'toggle',
+			'id'          => $key,
+			'label'       => (string) $definition['label'],
+			'description' => (string) $definition['description'],
+			'checked'     => (bool) $value,
+			'caution'     => 'delete_data_on_uninstall' === $key,
+		);
+	}
+}

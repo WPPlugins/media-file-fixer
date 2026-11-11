@@ -1,0 +1,3257 @@
+/**
+ * Media File Fixer — admin app styles.
+ *
+ * Scoping: every rule targets Media File Fixer screens only — either the body class added on
+ * plugin screens (`.media-file-fixer-page`) or the app root (`.mff-app`). Nothing here styles
+ * other WordPress admin pages.
+ *
+ * Colors come from Branding/Branding.png (see CLAUDE.md "Approved Branding & UI References").
+ * `-strong` / `-text` tokens are AA-contrast shades of brand hues (ADR-008).
+ */
+
+/* -------------------------------------------------------------------------
+ * Fonts (bundled Inter, OFL-1.1 — ADR-010)
+ * ---------------------------------------------------------------------- */
+
+@font-face {
+	font-family: "MFF Inter";
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2-variations"), url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "MFF Inter";
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations"), url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* -------------------------------------------------------------------------
+ * Design tokens
+ * ---------------------------------------------------------------------- */
+
+.media-file-fixer-page {
+	/* Brand palette. */
+	--mff-navy: #0b2d66;
+	--mff-blue: #007bff;
+	--mff-cyan: #00d4ff;
+	--mff-blue-light: #e6f4ff;
+	--mff-bg: #f8fafc;
+	--mff-surface: #fff;
+	--mff-text: #0f172a;
+	--mff-text-muted: #64748b;
+	--mff-border: #e2e8f0;
+	--mff-success: #10b981;
+	--mff-danger: #ef4444;
+
+	/* Accessible interactive shades. */
+	--mff-blue-strong: #0066d6;
+	--mff-blue-hover: #0057b8;
+
+	/* Status tones (soft background + AA text). */
+	--mff-danger-soft: #fef2f2;
+	--mff-danger-text: #b91c1c;
+	--mff-warning: #f59e0b;
+	--mff-warning-soft: #fffbeb;
+	--mff-warning-text: #b45309;
+	--mff-success-soft: #ecfdf5;
+	--mff-success-text: #047857;
+	--mff-info-soft: var(--mff-blue-light);
+	--mff-info-text: var(--mff-blue-strong);
+	--mff-neutral-soft: #f1f5f9;
+	--mff-neutral-text: #334155;
+	--mff-pro: #fbbf24;
+
+	/* Shape, depth, spacing. */
+	--mff-radius-sm: 6px;
+	--mff-radius: 8px;
+	--mff-radius-lg: 12px;
+	--mff-radius-xl: 16px;
+	--mff-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+	--mff-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+	--mff-shadow-lg: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
+	--mff-gap: 24px;
+
+	/* Typography (admin scale derived from the branding scale). */
+	--mff-font: "MFF Inter", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, oxygen-sans, ubuntu, cantarell, "Helvetica Neue", sans-serif;
+	--mff-focus: 0 0 0 2px var(--mff-surface), 0 0 0 4px var(--mff-blue-strong);
+
+	background-color: var(--mff-bg);
+}
+
+/* -------------------------------------------------------------------------
+ * WordPress chrome adjustments (plugin screens only)
+ * ---------------------------------------------------------------------- */
+
+.media-file-fixer-page #wpcontent {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.media-file-fixer-page #wpbody-content {
+	padding-bottom: 0; /* The WP footer is hidden on plugin screens, so the app shell can reach the bottom. */
+}
+
+.media-file-fixer-page #wpfooter {
+	display: none;
+}
+
+.mff-wrap.wrap {
+	margin: 0;
+}
+
+/* -------------------------------------------------------------------------
+ * App shell
+ * ---------------------------------------------------------------------- */
+
+.mff-app {
+	container: mff-app / inline-size;
+	color: var(--mff-text);
+	font-family: var(--mff-font);
+	font-size: 14px;
+	line-height: 20px;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+.mff-app *,
+.mff-app *::before,
+.mff-app *::after {
+	box-sizing: border-box;
+}
+
+.mff-app .mff-main {
+	min-width: 0;
+	padding: 32px 40px 48px;
+	container: mff-main / inline-size;
+}
+
+.mff-app .mff-content {
+	max-width: 1280px;
+}
+
+.mff-app .wp-header-end {
+	margin: 0;
+	visibility: hidden;
+}
+
+.mff-app .mff-main > .notice,
+.mff-app .mff-main > div.updated,
+.mff-app .mff-main > div.error {
+	margin: 0 0 20px;
+}
+
+.mff-app p {
+	margin: 0;
+	font-size: inherit;
+	line-height: inherit;
+}
+
+.mff-app a {
+	color: var(--mff-blue-strong);
+}
+
+.mff-app a:focus {
+	box-shadow: none;
+	outline: none;
+}
+
+.mff-app a:focus-visible,
+.mff-app button:focus-visible,
+.mff-app input:focus-visible,
+.mff-app select:focus-visible {
+	outline: none;
+	box-shadow: var(--mff-focus);
+}
+
+.mff-app .mff-muted {
+	color: var(--mff-text-muted);
+}
+
+.mff-app .mff-strong {
+	font-weight: 600;
+}
+
+.mff-app .mff-truncate {
+	max-width: 320px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.mff-app .mff-icon {
+	flex: 0 0 auto;
+	width: 20px;
+	height: 20px;
+}
+
+.rtl .mff-app .mff-icon--flip-rtl {
+	transform: scaleX(-1);
+}
+
+/* -------------------------------------------------------------------------
+ * App bar: logo + compact horizontal sub-navigation (ADR-021)
+ * Primary navigation is the WordPress admin menu; this bar is deliberately light.
+ * ---------------------------------------------------------------------- */
+
+.mff-app .mff-appbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 28px;
+	min-height: 68px;
+	padding: 12px 40px;
+	border-bottom: 1px solid var(--mff-border);
+	background: var(--mff-surface);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.mff-app .mff-appbar__brand {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	border-radius: var(--mff-radius);
+}
+
+.mff-app .mff-appbar__logo {
+	display: block;
+	width: auto;
+	height: 36px;
+}
+
+.mff-app .mff-appnav {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.mff-app .mff-appnav__list {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mff-app .mff-appnav__item {
+	flex: 0 0 auto;
+	margin: 0;
+}
+
+.mff-app .mff-appnav__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 40px;
+	padding: 0 14px;
+	border-radius: var(--mff-radius);
+	color: var(--mff-neutral-text);
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.mff-app .mff-appnav__link .mff-icon {
+	width: 18px;
+	height: 18px;
+	color: var(--mff-text-muted);
+}
+
+.mff-app a.mff-appnav__link:hover {
+	background: var(--mff-neutral-soft);
+	color: var(--mff-text);
+}
+
+.mff-app .mff-appnav__link.is-active,
+.mff-app .mff-appnav__link.is-active:hover {
+	background: var(--mff-blue-light);
+	color: var(--mff-blue-strong);
+	font-weight: 600;
+}
+
+.mff-app .mff-appnav__link.is-active .mff-icon {
+	color: var(--mff-blue-strong);
+}
+
+.mff-app .mff-appnav__link.is-disabled {
+	color: var(--mff-text-muted);
+	cursor: default;
+}
+
+.mff-app .mff-appnav__soon {
+	padding: 1px 6px;
+	border-radius: 999px;
+	background: var(--mff-neutral-soft);
+	font-size: 10px;
+	font-weight: 600;
+	line-height: 16px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.mff-app .mff-appbar__actions {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 8px;
+	margin-inline-start: auto;
+}
+
+.mff-app .mff-appbar__help {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 36px;
+	padding: 0 10px;
+	border-radius: var(--mff-radius);
+	color: var(--mff-text-muted);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.mff-app .mff-appbar__help:hover {
+	background: var(--mff-neutral-soft);
+	color: var(--mff-text);
+}
+
+.mff-app .mff-appbar__help .mff-icon {
+	width: 18px;
+	height: 18px;
+}
+
+/* -------------------------------------------------------------------------
+ * Page header
+ * ---------------------------------------------------------------------- */
+
+.mff-app .mff-page-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px 24px;
+	margin-bottom: 28px;
+}
+
+.mff-app .mff-title {
+	margin: 0;
+	padding: 0;
+	color: var(--mff-text);
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 36px;
+	letter-spacing: -0.02em;
+}
+
+.mff-app .mff-subtitle {
+	margin-top: 6px;
+	color: var(--mff-text-muted);
+	font-size: 15px;
+	line-height: 22px;
+}
+
+.mff-app .mff-page-header__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.mff-app .mff-back-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 20px;
+	color: var(--mff-text-muted);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.mff-app .mff-back-link:hover {
+	color: var(--mff-text);
+}
+
+.mff-app .mff-back-link .mff-icon {
+	width: 18px;
+	height: 18px;
+}
+
+/* -------------------------------------------------------------------------
+ * Buttons & links
+ * ---------------------------------------------------------------------- */
+
+.mff-app .mff-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 42px;
+	margin: 0;
+	padding: 0 18px;
+	border: 1px solid transparent;
+	border-radius: var(--mff-radius);
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 20px;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mff-app .mff-btn .mff-icon {
+	width: 18px;
+	height: 18px;
+}
+
+.mff-app .mff-btn--primary {
+	background: var(--mff-blue-strong);
+	color: #fff;
+	box-shadow: 0 1px 2px rgba(0, 102, 214, 0.3), 0 6px 16px -10px rgba(0, 102, 214, 0.9);
+}
+
+.mff-app .mff-btn--primary:hover,
+.mff-app .mff-btn--primary:active {
+	background: var(--mff-blue-hover);
+	color: #fff;
+}
+
+.mff-app .mff-btn--secondary {
+	border-color: var(--mff-border);
+	background: var(--mff-surface);
+	color: var(--mff-text);
+	box-shadow: var(--mff-shadow-sm);
+}
+
+.mff-app .mff-btn--secondary:hover {
+	border-color: #cbd5e1;
+	background: var(--mff-bg);
+	color: var(--mff-text);
+}
+
+.mff-app .mff-btn--light {
+	background: #fff;
+	color: var(--mff-navy);
+}
+
+.mff-app .mff-btn--light:hover {
+	background: var(--mff-blue-light);
+	color: var(--mff-navy);
+}
+
+.mff-app .mff-btn--pro {
+	border-color: #fcd34d;
+	background: #fffbeb;
+	color: #92400e;
+}
+
+.mff-app .mff-btn--pro:hover {
+	border-color: #fbbf24;
+	background: #fef3c7;
+	color: #78350f;
+}
+
+.mff-app .mff-btn--pro .mff-icon {
+	color: #d97706;
+}
+
+.mff-app .mff-btn--sm {
+	min-height: 34px;
+	padding: 0 14px;
+	font-size: 13px;
+}
+
+.mff-app .mff-btn:disabled,
+.mff-app .mff-btn[aria-disabled="true"] {
+	border-color: transparent;
+	background: #e9eef4;
+	color: var(--mff-text-muted);
+	box-shadow: none;
+	cursor: not-allowed;
+}
+
+.mff-app .mff-btn .mff-badge {
+	margin-inline-start: 2px;
+}
+
+.mff-app .mff-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--mff-blue-strong);
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.mff-app a.mff-link:hover {
+	color: var(--mff-blue-hover);
+	text-decoration: underline;
+}
+
+.mff-app .mff-link .mff-icon {
+	width: 16px;
+	height: 16px;
+}
+
+.mff-app .mff-link.is-disabled {
+	color: var(--mff-text-muted);
+	font-weight: 500;
+}
+
+.mff-app .mff-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--mff-radius);
+	background: transparent;
+	color: var(--mff-text-muted);
+	cursor: pointer;
+}
+
+.mff-app .mff-icon-btn:hover {
+	background: var(--mff-neutral-soft);
+	color: var(--mff-text);
+}
+
+.mff-app .mff-icon-btn .mff-icon {
+	width: 18px;
+	height: 18px;
+}
+
+.mff-app .mff-icon-btn.is-copied {
+	color: var(--mff-success-text);
+}
+
+/* -------------------------------------------------------------------------
+ * Cards, icon tiles, badges
+ * ---------------------------------------------------------------------- */
+
+.mff-app .mff-card {
+	border: 1px solid var(--mff-border);
+	border-radius: var(--mff-radius-lg);
+	background: var(--mff-surface);
+	box-shadow: var(--mff-shadow);
+}
+
+.mff-app .mff-card__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 20px 24px 0;
+}
+
+.mff-app .mff-card__title {
+	margin: 0;
+	padding: 0;
+	color: var(--mff-text);
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 24px;
+}
+
+.mff-app .mff-card__body {
+	padding: 20px 24px 24px;
+}
+
+.mff-app .mff-icon-tile {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: var(--mff-radius-lg);
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.mff-app .mff-icon-tile .mff-icon {
+	width: 22px;
+	height: 22px;
+}
+
+.mff-app .mff-icon-tile--lg {
+	width: 56px;
+	height: 56px;
+	border-radius: var(--mff-radius-xl);
+}
+
+.mff-app .mff-icon-tile--lg .mff-icon {
+	width: 28px;
+	height: 28px;
+}
+
+.mff-app .mff-icon-tile--danger {
+	background: #fee2e2;
+	color: var(--mff-danger);
+}
+
+.mff-app .mff-icon-tile--warning {
+	background: #fef3c7;
+	color: #d97706;
+}
+
+.mff-app .mff-icon-tile--success {
+	background: #d1fae5;
+	color: #059669;
+}
+
+.mff-app .mff-icon-tile--info {
+	background: var(--mff-blue-light);
+	color: var(--mff-blue-strong);
+}
+
+.mff-app .mff-icon-tile--neutral {
+	background: var(--mff-neutral-soft);
+	color: var(--mff-neutral-text);
+}
+
+.mff-app .mff-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 3px 9px;
+	border-radius: var(--mff-radius-sm);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 18px;
+	white-space: nowrap;
+}
+
+.mff-app .mff-badge__icon {
+	width: 14px;
+	height: 14px;
+}
+
+.mff-app .mff-badge--danger {
+	background: var(--mff-danger-soft);
+	color: var(--mff-danger-text);
+	box-shadow: inset 0 0 0 1px #fecaca;
+}
+
+.mff-app .mff-badge--warning {
+	background: var(--mff-warning-soft);
+	color: var(--mff-warning-text);
+	box-shadow: inset 0 0 0 1px #fde68a;
+}
+
+.mff-app .mff-badge--success {
+	background: var(--mff-success-soft);
+	color: var(--mff-success-text);
+	box-shadow: inset 0 0 0 1px #a7f3d0;
+}
+
+.mff-app .mff-badge--info {
+	background: var(--mff-info-soft);
+	color: var(--mff-info-text);
+	box-shadow: inset 0 0 0 1px #bfdbfe;
+}
+
+.mff-app .mff-badge--neutral {
+	background: var(--mff-neutral-soft);
+	color: var(--mff-neutral-text);
+	box-shadow: inset 0 0 0 1px var(--mff-border);
+}
+
+/* 11px text needs 4.5:1; the muted grey only reached 4.34:1 on this background (Phase 9 a11y pass). */
+.mff-app .mff-badge--soon {
+	padding: 1px 7px;
+	background: var(--mff-neutral-soft);
+	color: var(--mff-neutral-text);
+	font-size: 11px;
+	letter-spacing: 0.02em;
+	box-shadow: inset 0 0 0 1px var(--mff-border);
+}
+
+.mff-app .mff-badge--pro {
+	padding: 1px 7px;
+	background: #fef3c7;
+	color: #92400e;
+	font-size: 11px;
+	letter-spacing: 0.02em;
+	box-shadow: inset 0 0 0 1px #fcd34d;
+}
+
+/* -------------------------------------------------------------------------
+ * Dashboard
+ * ---------------------------------------------------------------------- */
+
+.mff-app .mff-welcome {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	margin-bottom: var(--mff-gap);
+	padding: 28px 32px;
+	overflow: hidden;
+	border-radius: var(--mff-radius-xl);
+	background:
+		radial-gradient(circle at 85% 20%, rgba(0, 212, 255, 0.35), transparent 45%),
+		linear-gradient(120deg, var(--mff-navy) 0%, #0a3d8f 55%, var(--mff-blue-strong) 100%);
+	color: #fff;
+	box-shadow: var(--mff-shadow-lg);
+}
+
+.mff-app .mff-welcome::after {
+	position: absolute;
+	inset: 0;
+	background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+	background-size: 16px 16px;
+	content: "";
+	mask-image: linear-gradient(90deg, transparent 40%, #000 100%);
+	pointer-events: none;
+}
+
+.mff-app .mff-welcome__body {
+	position: relative;
+	z-index: 1;
+	max-width: 560px;
+}
+
+.mff-app .mff-welcome__title {
+	margin: 0 0 6px;
+	padding: 0;
+	color: #fff;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 30px;
+}
+
+.mff-app .mff-welcome__text {
+	margin-bottom: 18px;
+	color: #cfe3ff;
+	font-size: 15px;
+	line-height: 22px;
+}
+
+.mff-app .mff-welcome__steps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin: 0 0 20px;
+	padding: 0;
+	list-style: none;
+}
+
+.mff-app .mff-welcome__step {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	min-width: 0;
+}
+
+.mff-app .mff-welcome__step-icon {
+	flex: 0 0 auto;
+	margin-top: 2px;
+	color: var(--mff-cyan);
+}
+
+.mff-app .mff-welcome__step-text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.mff-app .mff-welcome__step-title {
+	color: #fff;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 20px;
+}
+
+.mff-app .mff-welcome__step-description {
+	color: #cfe3ff;
+	font-size: 13px;
+	line-height: 18px;
+}
+
+.mff-app .mff-welcome__art {
+	position: relative;
+	z-index: 1;
+	width: 112px;
+	height: 112px;
+	filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.35));
+}
+
+.mff-app .mff-stats {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+	margin-bottom: var(--mff-gap);
+}
+
+.mff-app .mff-stat {
+	display: flex;
+	flex-direction: column;
+}
+
+.mff-app .mff-stat__main {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 20px 20px 16px;
+}
+
+.mff-app .mff-stat__text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.mff-app .mff-stat__value {
+	color: var(--mff-text);
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 34px;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+.mff-app .mff-stat__max {
+	color: var(--mff-text-muted);
+	font-size: 16px;
+	font-weight: 600;
+	letter-spacing: 0;
+}
+
+.mff-app .mff-ring {
+	--mff-ring-value: 0;
+	--mff-ring-color: var(--mff-blue-strong);
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: conic-gradient(var(--mff-ring-color) calc(var(--mff-ring-value) * 1%), #e7ecf3 0);
+	color: var(--mff-text-muted);
+	mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+}
+
+.mff-app .mff-ring .mff-icon {
+	width: 20px;
+	height: 20px;
+}
+
+.mff-app .mff-ring--success {
+	--mff-ring-color: var(--mff-success);
+}
+
+.mff-app .mff-ring--info {
+	--mff-ring-color: var(--mff-blue);
+}
+
+.mff-app .mff-ring--warning {
+	--mff-ring-color: var(--mff-warning);
+}
+
+.mff-app .mff-ring--danger {
+	--mff-ring-color: var(--mff-danger);
+}
+
+.mff-app .mff-ring--neutral {
+	background: var(--mff-neutral-soft);
+	mask: none;
+}
+
+.mff-app .mff-stat__value.is-empty {
+	color: #94a3b8;
+	font-weight: 500;
+}
+
+.mff-app .mff-stat__label {
+	color: var(--mff-text-muted);
+	font-size: 14px;
+}
+
+.mff-app .mff-stat__footer {
+	margin-top: auto;
+	padding: 12px 20px 14px;
+	border-top: 1px solid var(--mff-border);
+}
+
+/* Two equal panels (critical issues, recent repairs); quick actions sit below, full width. */
+.mff-app .mff-dashboard-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: start;
+	gap: var(--mff-gap);
+	margin-bottom: var(--mff-gap);
+}
+
+/* Media Health Score card */
+
+.mff-app .mff-health-card {
+	display: grid;
+	grid-template-columns: minmax(220px, auto) minmax(0, 1fr);
+	align-items: center;
+	gap: 24px;
+	margin-bottom: var(--mff-gap);
+	padding: 24px;
+}
+
+.mff-app .mff-health-card__score {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+	min-width: 0;
+}
+
+.mff-app .mff-ring--lg {
+	width: 92px;
+	height: 92px;
+	mask: radial-gradient(farthest-side, transparent calc(100% - 11px), #000 calc(100% - 10px));
+}
+
+.mff-app .mff-ring--lg .mff-icon {
+	width: 30px;
+	height: 30px;
+}
+
+.mff-app .mff-health-card__text {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+	min-width: 0;
+}
+
+.mff-app .mff-health-card__label {
+	margin: 0;
+	padding: 0;
+	color: var(--mff-text-muted);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 20px;
+}
+
+.mff-app .mff-health-card__value {
+	margin: 0;
+	color: var(--mff-text);
+	font-size: 38px;
+	font-weight: 700;
+	line-height: 42px;
+}
+
+.mff-app .mff-health-card__value.is-empty {
+	color: #94a3b8;
+	font-size: 30px;
+	font-weight: 500;
+}
+
+.mff-app .mff-health-card__max {
+	color: var(--mff-text-muted);
+	font-size: 18px;
+	font-weight: 600;
+}
+
+.mff-app .mff-health-card__facts {
+	min-width: 0;
+	padding-left: 24px;
+	border-left: 1px solid var(--mff-border);
+}
+
+.mff-app .mff-health-card__factors {
+	margin: 10px 0 0;
+	padding: 0;
+	color: var(--mff-text-muted);
+	font-size: 13px;
+	line-height: 20px;
+	list-style: none;
+}
+
+.mff-app .mff-health-card__factors li {
+	position: relative;
+	padding-left: 16px;
+}
+
+.mff-app .mff-health-card__factors li + li {
+	margin-top: 4px;
+}
+
+.mff-app .mff-health-card__factors li::before {
+	position: absolute;
+	top: 7px;
+	left: 0;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: #cbd5e1;
+	content: "";
+}
+
+/* Compact lists inside dashboard panels (critical issues, recent repairs) */
+
+.mff-app .mff-mini-list {
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mff-app .mff-mini-list__item + .mff-mini-list__item {
+	border-top: 1px solid var(--mff-border);
+}
+
+.mff-app .mff-mini-list__link {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 24px;
+	color: var(--mff-text);
+	text-decoration: none;
+}
+
+.mff-app .mff-mini-list__link:hover,
+.mff-app .mff-mini-list__link:focus-visible {
+	background: var(--mff-neutral-soft);
+	color: var(--mff-text);
+}
+
+.mff-app .mff-mini-list__link .mff-icon {
+	flex: 0 0 auto;
+	color: var(--mff-text-muted);
+}
+
+.mff-app .mff-mini-list__text {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	margin-right: auto;
+}
+
+.mff-app .mff-mini-list__title {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 20px;
+	overflow-wrap: anywhere;
+}
+
+.mff-app .mff-mini-list__meta {
+	color: var(--mff-text-muted);
+	font-size: 13px;
+	line-height: 18px;
+	overflow-wrap: anywhere;
+}
+
+.mff-app .mff-panel__footer {
+	padding: 12px 24px 16px;
+	border-top: 1px solid var(--mff-border);
+}
+
+.mff-app .mff-action-list {
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mff-app .mff-action-list li {
+	margin: 0;
+	border-top: 1px solid var(--mff-border);
+}
+
+.mff-app .mff-action {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 14px 24px;
+	color: var(--mff-text);
+	text-decoration: none;
+	transition: background-color 0.15s ease;
+}
+
+.mff-app .mff-action:hover {
+	background: var(--mff-bg);
+	color: var(--mff-text);
+}
+
+.mff-app .mff-action-list li:last-child .mff-action {
+	border-radius: 0 0 var(--mff-radius-lg) var(--mff-radius-lg);
+}
+
+/* Full-width card: the actions become a row of tiles instead of one long list. */
+.mff-app .mff-action-list--grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	margin-top: 4px;
+	padding: 8px 12px 16px;
+}
+
+.mff-app .mff-action-list--grid li {
+	border-top: 0;
+}
+
+.mff-app .mff-action-list--grid .mff-action,
+.mff-app .mff-action-list--grid li:last-child .mff-action {
+	height: 100%;
+	padding: 12px;
+	border-radius: var(--mff-radius);
+}
+
+.mff-app .mff-action .mff-icon-tile {
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+}
+
+.mff-app .mff-action .mff-icon-tile .mff-icon {
+	width: 20px;
+	height: 20px;
+}
+
+.mff-app .mff-action__text {
+	display: flex;
+	flex-direction: column;
+}
+
+.mff-app .mff-action__title {
+	font-weight: 600;
+}
+
+.mff-app .mff-action__description {
+	color: var(--mff-text-muted);
+	font-size: 13px;
+}
+
+/* -------------------------------------------------------------------------
+ * Empty state
+ * ---------------------------------------------------------------------- */
+
+.mff-app .mff-empty-state {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 40px 24px;
+	text-align: center;
+}
+
+.mff-app .mff-empty-state .mff-icon-tile {
+	margin-bottom: 8px;
+}
+
+.mff-app .mff-empty-state__title {
+	margin: 0;
+	padding: 0;
+	color: var(--mff-text);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 24px;
+}
+
+.mff-app .mff-empty-state__text {
+	max-width: 420px;
+	color: var(--mff-text-muted);
+}
+
+.mff-app .mff-empty-state .mff-btn {
+	margin-top: 12px;
+}
+
+/* -------------------------------------------------------------------------
+ * Scan
+ * ---------------------------------------------------------------------- */
+
+.mff-app .mff-progress {
+	margin-bottom: var(--mff-gap);
+}
+
+.mff-app .mff-progress__row {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+}
+
+.mff-app .mff-progress__track {
+	flex: 1 1 auto;
+	height: 14px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: #e7ecf3;
+}
+
+.mff-app .mff-progress__bar {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--mff-blue-strong), var(--mff-blue));
+	transition: width 0.4s ease;
+}
+
+.mff-app .mff-progress__value {
+	min-width: 44px;
+	font-weight: 700;
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+.mff-app .mff-progress__status {
+	margin-top: 10px;
+	color: var(--mff-text-muted);
+}
+
+.mff-app .mff-stage-list {
+	margin: 0 0 var(--mff-gap);
+	padding: 4px 0;
+	list-style: none;
+}
+
+.mff-app .mff-stage {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0;
+	padding: 16px 24px;
+}
+
+.mff-app .mff-stage + .mff-stage {
+	border-top: 1px solid var(--mff-border);
+}
+
+.mff-app .mff-stage__icon {
+	color: var(--mff-text-muted);
+}
+
+.mff-app .mff-stage__label {
+	flex: 1 1 auto;
+	font-weight: 500;
+}
+
+.mff-app .mff-stage__progress {
+	color: var(--mff-text-muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.mff-app .mff-callout {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	padding: 18px 20px;
+	border-radius: var(--mff-radius-lg);
+}
+
+.mff-app .mff-callout--info {
+	background: var(--mff-blue-light);
+	color: #1e3a5f;
+}
+
+.mff-app .mff-callout__icon {
+	color: var(--mff-blue-strong);
+}
+
+.mff-app .mff-callout--danger {
+	margin-bottom: var(--mff-gap);
+	border: 1px solid #fecaca;
+	background: var(--mff-danger-soft);
+	color: var(--mff-danger-text);
+}
+
+.mff-app .mff-callout--danger .mff-callout__icon {
+	color: var(--mff-danger);
+}
+
+.mff-app .mff-scan-start {
+	padding: 28px;
+}
+
+.mff-app .mff-scan-start__intro {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.mff-app .mff-scan-start__intro .mff-card__title {
+	margin-bottom: 4px;
+}
+
+.mff-app .mff-sources {
+	min-width: 0;
+	margin: 0 0 24px;
+	padding: 0;
+	border: 0;
+}
+
+.mff-app .mff-sources__legend {
+	margin-bottom: 12px;
+	padding: 0;
+	font-weight: 600;
+}
+
+.mff-app .mff-sources__grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.mff-app .mff-source {
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 16px;
+	border: 1px solid var(--mff-border);
+	border-radius: var(--mff-radius-lg);
+	background: var(--mff-surface);
+	cursor: pointer;
+}
+
+.mff-app .mff-source:has(input:checked) {
+	border-color: #bfdbfe;
+	background: #f5faff;
+}
+
+.mff-app .mff-sources:disabled .mff-source {
+	cursor: not-allowed;
+	opacity: 0.75;
+}
+
+.mff-app .mff-source__icon {
+	color: var(--mff-blue-strong);
+}
+
+.mff-app .mff-source__text {
+	display: flex;
+	flex-direction: column;
+}
+
+.mff-app .mff-source__label {
+	font-weight: 600;
+}
+
+.mff-app .mff-source__description {
+	color: var(--mff-text-muted);
+	font-size: 13px;
+}
+
+.mff-app .mff-checkbox {
+	flex: 0 0 auto;
+	margin: 2px 0 0;
+}
+
+.mff-app .mff-scan-start__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 12px 20px;
+	padding-top: 20px;
+	border-top: 1px solid var(--mff-border);
+}
+
+.mff-app .mff-scan-start__note {
+	display: flex;
+	flex: 1 1 320px;
+	align-items: center;
+	gap: 10px;
+	color: var(--mff-text-muted);
+	font-size: 13px;
+}
+
+/* Dashboard: latest scan. */
+.mff-app .mff-last-scan {
+	margin-bottom: var(--mff-gap);
+	padding: 20px 24px;
+}
+
+.mff-app .mff-last-scan__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 16px;
+	margin-bottom: 16px;
+}
+
+.mff-app .mff-last-scan__text {
+	flex: 1 1 240px;
+	min-width: 0;
+}
+
+.mff-app .mff-last-scan__text .mff-card__title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 2px;
+}
+
+/* Live scan states (assets/js/scan.js toggles `hidden`). */
+.mff-app .mff-scan [hidden],
+.mff-app .mff-scan[hidden] {
+	display: none;
+}
+
+.mff-app .mff-scan__panel + .mff-scan__panel {
+	margin-top: var(--mff-gap);
+}
+
+.mff-app .mff-scan__notice {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+	margin-bottom: 20px;
+}
+
+.mff-app .mff-inline-notice.is-info {
+	background: var(--mff-info-soft);
+	color: #1e3a5f;
+}
+
+.mff-app .mff-scan-progress {
+	margin-bottom: var(--mff-gap);
+	padding: 24px 28px;
+}
+
+.mff-app .mff-scan-progress__header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin-bottom: 18px;
+}
+
+.mff-app .mff-scan-progress .mff-progress {
+	margin-bottom: 20px;
+}
+
+.mff-app .mff-progress__track.is-indeterminate .mff-progress__bar {
+	width: 30%;
+	animation: mff-indeterminate 1.4s ease-in-out infinite;
+}
+
+@keyframes mff-indeterminate {
+
+	from {
+		transform: translateX(-100%);
+	}
+
+	to {
+		transform: translateX(340%);
+	}
+}
+
+.mff-app .mff-progress__status {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+}
+
+.mff-app .mff-scan__busy {
+	color: var(--mff-text-muted);
+	font-style: italic;
+}
+
+.mff-app .mff-scan__paused-note {
+	margin: 8px 0 0;
+	color: var(--mff-warning-text);
+	font-weight: 500;
+}
+
+.mff-app .mff-scan-counters {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 12px;
+	margin: 0;
+}
+
+.mff-app .mff-scan-counters--result {
+	margin: 20px 0;
+}
+
+.mff-app .mff-scan-health {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 20px;
+	margin-bottom: 16px;
+}
+
+.mff-app .mff-scan-health__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 18px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mff-app .mff-scan-health__item {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+}
+
+.mff-app .mff-dashboard-note {
+	display: flex;
+	flex-wrap: wrap;
+	margin: calc(var(--mff-gap) * -0.5) 0 var(--mff-gap);
+}
+
+.mff-app .mff-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 12px;
+	margin-top: 16px;
+}
+
+.mff-app .mff-pagination__label {
+	color: var(--mff-text-muted);
+}
+
+.mff-app .mff-insight__evidence {
+	margin-top: 8px;
+	color: var(--mff-text);
+}
+
+.mff-app .mff-scan-counters__item {
+	display: flex;
+	flex-direction: column-reverse;
+	gap: 2px;
+	padding: 12px 16px;
+	border-radius: var(--mff-radius);
+	background: var(--mff-bg);
+}
+
+.mff-app .mff-scan-counters dt {
+	color: var(--mff-text-muted);
+	font-size: 13px;
+}
+
+.mff-app .mff-scan-counters dd {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 28px;
+	font-variant-numeric: tabular-nums;
+}
+
+.mff-app .mff-scan-counters__of {
+	color: var(--mff-text-muted);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.mff-app .mff-scan-progress__actions,
+.mff-app .mff-scan-result__actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 12px;
+	margin-top: 20px;
+	padding-top: 20px;
+	border-top: 1px solid var(--mff-border);
+}
+
+/* After a finished scan, "Scan Again" is the primary action; starting with other sources is secondary. */
+.mff-app .mff-scan[data-phase="finished"] .mff-scan-start .mff-btn--primary {
+	border-color: var(--mff-border);
+	background: var(--mff-surface);
+	color: var(--mff-text);
+	box-shadow: var(--mff-shadow-sm);
+}
+
+.mff-app .mff-scan[data-phase="finished"] .mff-scan-start .mff-btn--primary:hover {
+	border-color: #cbd5e1;
+	background: var(--mff-bg);
+}
+
+.mff-app .mff-btn--ghost-danger {
+	border-color: var(--mff-border);
+	background: var(--mff-surface);
+	color: var(--mff-danger-text);
+}
+
+.mff-app .mff-btn--ghost-danger:hover {
+	border-color: #fecaca;
+	background: var(--mff-danger-soft);
+	color: var(--mff-danger-text);
+}
+
+.mff-app .mff-btn[aria-disabled="true"] {
+	cursor: progress;
+	opacity: 0.8;
+}
+
+.mff-app .mff-stage__state {
+	display: none;
+	line-height: 0;
+}
+
+.mff-app .mff-stage[data-state="done"] .mff-stage__state--done,
+.mff-app .mff-stage[data-state="active"] .mff-stage__state--active,
+.mff-app .mff-stage[data-state="pending"] .mff-stage__state--pending,
+.mff-app .mff-stage[data-state="stopped"] .mff-stage__state--stopped {
+	display: inline-flex;
+}
+
+.mff-app .mff-stage[data-state="done"] .mff-stage__icon {
+	color: var(--mff-success);
+}
+
+.mff-app .mff-stage[data-state="active"] .mff-stage__icon {
+	color: var(--mff-blue-strong);
+}
+
+.mff-app .mff-scan[data-status="running"] .mff-stage[data-state="active"] .mff-stage__icon {
+	animation: mff-spin 1s linear infinite;
+}
+
+.mff-app .mff-stage[data-state="stopped"] .mff-stage__icon {
+	color: var(--mff-text-muted);
+}
+
+.mff-app .mff-stage[data-state="pending"] .mff-stage__label,
+.mff-app .mff-stage[data-state="pending"] .mff-stage__progress {
+	color: var(--mff-text-muted);
+}
+
+.mff-app .mff-stage[data-state="active"] .mff-stage__label {
+	font-weight: 600;
+}
+
+.mff-app .mff-callout__text p {
+	margin: 0;
+}
+
+.mff-app .mff-callout__text p + p {
+	margin-top: 4px;
+}
+
+.mff-app .mff-scan-result {
+	padding: 28px;
+}
+
+.mff-app .mff-scan-result__head {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+}
+
+.mff-app .mff-scan-result__text .mff-card__title {
+	margin-bottom: 4px;
+}
+
+.mff-app .mff-scan-result__error {
+	display: flex;
+	flex-wrap: wrap;
+	margin-top: 16px;
+}
+
+.mff-app .mff-scan-skipped {
+	margin: 0 0 20px;
+	padding: 12px 16px;
+	border: 1px solid var(--mff-border);
+	border-radius: var(--mff-radius);
+}
+
+.mff-app .mff-scan-skipped summary {
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.mff-app .mff-scan-skipped__list {
+	margin: 10px 0 0;
+	padding-inline-start: 18px;
+	list-style: disc;
+	color: var(--mff-text-muted);
+}
+
+.mff-app [data-mff-focus]:focus {
+	outline: none;
+}
+
+.mff-app [data-mff-focus]:focus-visible {
+	border-radius: var(--mff-radius-sm);
+	box-shadow: var(--mff-focus);
+}
+
+/* -------------------------------------------------------------------------
+ * Issues list
+ * ---------------------------------------------------------------------- */
+
+.mff-app .mff-pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 20px;
+}
+
+.mff-app .mff-pill {
+	display: inline-flex;
+	align-items: center;
+	min-height: 38px;
+	padding: 0 16px;
+	border: 1px solid var(--mff-border);
+	border-radius: var(--mff-radius);
+	background: var(--mff-surface);
+	color: var(--mff-neutral-text);
+	font-size: 13px;
+	font-weight: 500;
+	text-decoration: none;
+	box-shadow: var(--mff-shadow-sm);
+}
+
+.mff-app .mff-pill:hover {
+	border-color: #cbd5e1;
+	color: var(--mff-text);
+}
+
+.mff-app .mff-pill.is-active {
+	border-color: var(--mff-blue-strong);
+	background: var(--mff-blue-strong);
+	color: #fff;
+}
+
+.mff-app .mff-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 20px;
+}
+
+.mff-app .mff-search {
+	position: relative;
+	flex: 1 1 320px;
+}
+
+.mff-app .mff-search__icon {
+	position: absolute;
+	top: 50%;
+	inset-inline-start: 14px;
+	width: 18px;
+	height: 18px;
+	color: var(--mff-text-muted);
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.mff-app .mff-input,
+.mff-app .mff-select {
+	width: 100%;
+	min-height: 42px;
+	margin: 0;
+	padding: 0 14px;
+	border: 1px solid var(--mff-border);
+	border-radius: var(--mff-radius);
+	background-color: var(--mff-surface);
+	color: var(--mff-text);
+	font-family: inherit;
+	font-size: 14px;
+	line-height: 20px;
+	box-shadow: var(--mff-shadow-sm);
+}
+
+.mff-app .mff-input:focus,
+.mff-app .mff-select:focus {
+	border-color: var(--mff-blue-strong);
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(0, 102, 214, 0.18);
+}
+
+.mff-app .mff-input[readonly] {
+	background: var(--mff-bg);
+	color: var(--mff-neutral-text);
+}
+
+.mff-app .mff-search__input {
+	padding-inline-start: 42px;
+}
+
+.mff-app .mff-select {
+	max-width: none;
+	padding-inline-end: 40px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 12px center;
+	background-size: 16px 16px;
+	appearance: none;
+}
+
+.rtl .mff-app .mff-select {
+	background-position: left 12px center;
+}
+
+.mff-app .mff-select:disabled,
+.mff-app .mff-input:disabled {
+	background-color: var(--mff-bg);
+	color: var(--mff-text-muted);
+	cursor: not-allowed;
+}
+
+.mff-app .mff-toolbar__select {
+	flex: 0 1 240px;
+}
+
+.mff-app .mff-table-card {
+	overflow: hidden;
+}
+
+/* Wide tables (Issues has file, issue, status, usage, type, date and actions) scroll inside their
+   card instead of pushing the page sideways; below 640px they stack into cards instead.
+   The edge shadows are the scroll affordance: each one shows only while there is more table to
+   reach in that direction, so a full table looks untouched (background-attachment: local). */
+.mff-app .mff-table-card--wide {
+	position: relative; /* Keeps absolutely positioned screen-reader text inside the scroll area. */
+	min-width: 0;
+	overflow-x: auto;
+	background:
+		linear-gradient(to right, var(--mff-surface) 40%, rgba(255, 255, 255, 0)) left center,
+		linear-gradient(to left, var(--mff-surface) 40%, rgba(255, 255, 255, 0)) right center,
+		radial-gradient(farthest-side at 0 50%, rgba(15, 23, 42, 0.14), rgba(15, 23, 42, 0)) left center,
+		radial-gradient(farthest-side at 100% 50%, rgba(15, 23, 42, 0.14), rgba(15, 23, 42, 0)) right center,
+		var(--mff-surface);
+	background-repeat: no-repeat;
+	background-size: 44px 100%, 44px 100%, 16px 100%, 16px 100%, auto;
+	background-attachment: local, local, scroll, scroll, local;
+}
+
+.mff-app .mff-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 14px;
+}
+
+.mff-app .mff-table th {
+	padding: 14px 20px;
+	border-bottom: 1px solid var(--mff-border);
+	background: var(--mff-bg);
+	color: var(--mff-neutral-text);
+	font-size: 13px;
+	font-weight: 600;
+	text-align: start;
+	white-space: nowrap;
+}
+
+.mff-app .mff-table td {
+	padding: 14px 20px;
+	border-bottom: 1px solid var(--mff-border);
+	vertical-align: middle;
+}
+
+.mff-app .mff-table tbody tr:last-child td {
+	border-bottom: 0;
+}
+
+.mff-app .mff-table tbody tr:hover td {
+	background: #fbfdff;
+}
+
+.mff-app .mff-table--compact th,
+.mff-app .mff-table--compact td {
+	padding: 12px 20px;
+}
+
+.mff-app .mff-table--compact td {
+	height: 60px;
+}
+
+.mff-app .mff-table__actions {
+	width: 1%;
+	text-align: end;
+	white-space: nowrap;
+}
+
+.mff-app .mff-file {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+
+.mff-app .mff-file__name {
+	overflow: hidden;
+	color: var(--mff-text);
+	font-weight: 500;
+	text-decoration: none;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.mff-app .mff-file__name:hover {
+	color: var(--mff-blue-strong);
+	text-decoration: underline;
+}
+
+.mff-app .mff-thumb {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border-radius: var(--mff-radius);
+	background: var(--mff-blue-light);
+	color: var(--mff-blue-strong);
+}
+
+.mff-app .mff-thumb--document {
+	background: #fee2e2;
+	color: var(--mff-danger-text);
+}
+
+.mff-app .mff-thumb--video,
+.mff-app .mff-thumb--audio {
+	background: #1e293b;
+	color: #fff;
+}
+
+.mff-app .mff-thumb--external {
+	background: #fef3c7;
+	color: var(--mff-warning-text);
+}
+
+/* -------------------------------------------------------------------------
+ * Issue detail
+ * ---------------------------------------------------------------------- */
+
+.mff-app .mff-repair,
+.mff-app .mff-repair-changes,
+.mff-app .mff-repair-history {
+	margin-bottom: var(--mff-gap);
+	padding: 24px;
+}
+
+/* The table brings its own edges, so the card only pads its heading. */
+.mff-app .mff-repair-history {
+	padding-bottom: 20px;
+}
+
+.mff-app .mff-repair-history .mff-card__title {
+	margin-bottom: 14px;
+}
+
+.mff-app .mff-repair__head {
+	display: flex;
+	gap: 16px;
+	align-items: flex-start;
+}
+
+.mff-app .mff-repair__head .mff-insight__title {
+	margin-bottom: 2px;
+}
+
+.mff-app .mff-repair__subtitle {
+	margin: 16px 0 6px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.mff-app .mff-repair__list {
+	margin: 0;
+	padding-left: 20px;
+	color: var(--mff-text-secondary);
+	font-size: 13px;
+	line-height: 20px;
+}
+
+.mff-app .mff-repair__list--safe {
+	list-style: none;
+	padding-left: 0;
+}
+
+.mff-app .mff-repair__list--safe li::before {
+	content: "✓";
+	margin-right: 8px;
+	color: var(--mff-success);
+}
+
+.mff-app .mff-repair__choices {
+	display: grid;
+	gap: 24px;
+	margin-top: 24px;
+}
+
+.mff-app .mff-repair__group {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.mff-app .mff-repair__group-title {
+	padding: 0;
+	margin-bottom: 10px;
+	color: var(--mff-text-secondary);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.mff-app .mff-repair__choice {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+	padding: 16px 18px;
+	border: 1px solid var(--mff-border);
+	border-radius: var(--mff-radius);
+	background: var(--mff-surface);
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mff-app .mff-repair__choice + .mff-repair__choice {
+	margin-top: 10px;
+}
+
+.mff-app .mff-repair__choice:hover {
+	border-color: var(--mff-secondary);
+	background: var(--mff-bg);
+}
+
+.mff-app .mff-repair__choice:has(input:checked) {
+	border-color: var(--mff-blue-strong);
+	background: var(--mff-info-soft);
+	box-shadow: inset 2px 0 0 var(--mff-blue-strong);
+}
+
+/* On the tinted selected card the muted grey only reaches 4.25:1; darken it (Phase 9 a11y pass). */
+.mff-app .mff-repair__choice:has(input:checked) .mff-muted {
+	color: var(--mff-neutral-text);
+}
+
+.mff-app .mff-repair__choice:has(input:focus-visible) {
+	outline: 2px solid var(--mff-secondary);
+	outline-offset: 2px;
+}
+
+.mff-app .mff-repair__choice input {
+	flex: 0 0 auto;
+	margin: 3px 0 0;
+}
+
+.mff-app .mff-repair__choice-text {
+	display: grid;
+	gap: 6px;
+	font-size: 13px;
+	line-height: 20px;
+}
+
+.mff-app .mff-repair__choice-title {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+
+.mff-app .mff-repair__form {
+	display: grid;
+	gap: 18px;
+	margin-top: 24px;
+	padding-top: 24px;
+	border-top: 1px solid var(--mff-border);
+}
+
+/* The buttons are their own area: always a clear step below whatever is above them. */
+.mff-app .mff-repair__form .mff-repair__actions {
+	margin-top: 10px;
+}
+
+.mff-app .mff-repair__field {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+}
+
+.mff-app .mff-repair__field[hidden] {
+	display: none;
+}
+
+.mff-app .mff-repair__location {
+	margin: 0;
+	font-size: 13px;
+	line-height: 20px;
+}
+
+.mff-app .mff-repair__scope {
+	display: grid;
+	gap: 6px;
+	padding: 14px 16px;
+	border: 1px solid var(--mff-border);
+	border-radius: var(--mff-radius-sm);
+	background: var(--mff-bg);
+}
+
+.mff-app .mff-repair__scope[hidden] {
+	display: none;
+}
+
+.mff-app .mff-repair__scope-choice {
+	display: flex;
+	gap: 10px;
+	align-items: baseline;
+	margin: 0;
+	font-size: 13px;
+	line-height: 20px;
+	cursor: pointer;
+}
+
+.mff-app .mff-repair__scope-choice input {
+	margin: 0;
+	flex: 0 0 auto;
+}
+
+.mff-app .mff-repair__scope > .mff-muted {
+	margin: 0 0 4px;
+}
+
+.mff-app .mff-repair__pick {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+/* Replacement suggestions (Phase 7.8): a short list above the Media Library picker. */
+.mff-app .mff-candidates {
+	display: grid;
+	gap: 10px;
+	margin-bottom: 20px;
+	padding-bottom: 20px;
+	border-bottom: 1px solid var(--mff-border);
+}
+
+.mff-app .mff-candidates__intro,
+.mff-app .mff-candidates__empty {
+	margin: 0;
+	font-size: 13px;
+	line-height: 20px;
+}
+
+.mff-app .mff-candidates__empty {
+	display: grid;
+	gap: 2px;
+}
+
+.mff-app .mff-candidates__list {
+	display: grid;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mff-app .mff-candidate {
+	display: grid;
+	grid-template-columns: 56px minmax(0, 1fr) auto;
+	gap: 14px;
+	align-items: center;
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px solid var(--mff-border);
+	border-radius: var(--mff-radius);
+	background: var(--mff-surface);
+}
+
+.mff-app .mff-candidate.is-selected {
+	border-color: var(--mff-blue-strong);
+	background: var(--mff-blue-light);
+	box-shadow: inset 2px 0 0 var(--mff-blue-strong);
+}
+
+.mff-app .mff-candidate__thumb {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	overflow: hidden;
+	border-radius: var(--mff-radius-sm);
+	background: var(--mff-neutral-soft);
+	color: var(--mff-text-muted);
+}
+
+.mff-app .mff-candidate__thumb img {
+	width: 56px;
+	height: 56px;
+	object-fit: cover;
+}
+
+.mff-app .mff-candidate__body {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+}
+
+.mff-app .mff-candidate__name {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 10px;
+	align-items: center;
+	overflow-wrap: anywhere;
+}
+
+.mff-app .mff-candidate__facts {
+	color: var(--mff-text-muted);
+	font-size: 12px;
+	line-height: 18px;
+}
+
+.mff-app .mff-candidate__why {
+	color: var(--mff-neutral-text);
+	font-size: 13px;
+	line-height: 20px;
+}
+
+/* The muted grey falls below 4.5:1 on the selected tint, as it did on a selected repair choice. */
+.mff-app .mff-candidate.is-selected .mff-candidate__facts {
+	color: var(--mff-neutral-text);
+}
+
+.mff-app .mff-repair__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.mff-app .mff-repair__plan {
+	margin-top: 24px;
+	padding-top: 24px;
+	border-top: 1px solid var(--mff-border);
+}
+
+.mff-app .mff-repair__plan .mff-repair__actions {
+	margin-top: 12px;
+}
+
+.mff-app .mff-repair__confirm {
+	margin-top: 20px;
+	padding: 16px 18px;
+	border: 1px solid var(--mff-border);
+	border-radius: var(--mff-radius-sm);
+	background: var(--mff-info-soft);
+}
+
+.mff-app .mff-repair > .mff-inline-notice {
+	margin-top: 20px;
+}
+
+.mff-app .mff-repair [hidden],
+.mff-app .mff-repair-history[hidden] {
+	display: none;
+}
+
+/* Repair history: eight columns (when, repair, file, where, result, check, by, details). The two
+   that carry long text wrap; the short ones stay on one line. Below the table's own minimum the
+   card scrolls sideways (--wide) instead of hiding the columns on the right; below 640px the rows
+   stack into cards and nothing scrolls at all. */
+.mff-app .mff-repairs-table {
+	min-width: 820px;
+}
+
+.mff-app .mff-repairs-table th,
+.mff-app .mff-repairs-table td {
+	padding: 12px 12px;
+}
+
+.mff-app .mff-repairs-table th:first-child,
+.mff-app .mff-repairs-table td:first-child {
+	padding-left: 20px;
+}
+
+.mff-app .mff-repairs-table th:last-child,
+.mff-app .mff-repairs-table td:last-child {
+	padding-right: 20px;
+}
+
+.mff-app .mff-repairs-table td:nth-child(1) {
+	min-width: 110px;
+}
+
+.mff-app .mff-repairs-table td:nth-child(2) {
+	min-width: 120px;
+}
+
+.mff-app .mff-repairs-table td:nth-child(3) {
+	min-width: 130px;
+	overflow-wrap: anywhere;
+}
+
+.mff-app .mff-repairs-table td:nth-child(4) {
+	min-width: 170px;
+}
+
+.mff-app .mff-repairs-table td:nth-child(6) {
+	min-width: 110px;
+}
+
+/* The result badge and the user name are short: keeping them on one line costs nothing. */
+.mff-app .mff-repairs-table td:nth-child(5),
+.mff-app .mff-repairs-table td:nth-child(7) {
+	white-space: nowrap;
+}
+
+/* The scroll region takes focus, so it needs a focus ring of its own. */
+.mff-app .mff-table-card--wide:focus-visible {
+	outline: 2px solid var(--mff-blue-strong);
+	outline-offset: -2px;
+}
+
+.mff-app .mff-repair-changes .mff-change {
+	padding: 16px 0;
+	border-top: 1px solid var(--mff-border);
+}
+
+.mff-app .mff-repair-changes .mff-change:first-of-type {
+	border-top: 0;
+	padding-top: 8px;
+}
+
+.mff-app .mff-change__location {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin: 0 0 10px;
+}
+
+.mff-app .mff-change__values {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.mff-app .mff-change__value {
+	display: grid;
+	gap: 6px;
+	min-width: 0;
+}
+
+.mff-app .mff-change__code {
+	display: block;
+	padding: 8px 10px;
+	border: 1px solid var(--mff-border);
+	border-radius: var(--mff-radius-sm);
+	background: var(--mff-bg);
+	font-size: 12px;
+	line-height: 18px;
+	overflow-wrap: anywhere;
+}
+
+.mff-app .mff-inline-notice.mff-inline-notice--warning {
+	background: var(--mff-warning-soft);
+	color: var(--mff-warning-text);
+}
+
+.mff-app .mff-center {
+	margin: 16px 0 0;
+	text-align: center;
+}
+
+.mff-app .mff-row-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	justify-content: flex-end;
+}
+
+/* `hidden` must win over the button's own display rule. */
+.mff-app .mff-row-actions [hidden],
+.mff-app .mff-issue-hero__actions [hidden] {
+	display: none;
+}
+
+.mff-app .mff-row-actions .mff-icon-btn {
+	flex: none;
+}
+
+.mff-app .mff-table tbody tr.is-changed {
+	background: var(--mff-info-soft);
+}
+
+.mff-app .mff-issue-hero__notice {
+	margin-top: 8px;
+}
+
+.mff-app .mff-issue-meta {
+	margin-bottom: var(--mff-gap);
+}
+
+.mff-app .mff-toolbar__reset {
+	align-self: center;
+}
+
+.mff-app .is-busy {
+	opacity: 0.7;
+}
+
+.mff-app .mff-usage__source,
+.mff-app .mff-usage__count,
+.mff-app .mff-usage__reference {
+	display: block;
+	color: var(--mff-text-muted);
+	font-size: 12px;
+	line-height: 18px;
+}
+
+.mff-app .mff-usage__count-strong {
+	display: block;
+	font-weight: 600;
+}
+
+.mff-app .mff-usage__list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mff-app .mff-usage__list > li + li {
+	margin-top: 8px;
+}
+
+.mff-app .mff-usage__place {
+	display: block;
+}
+
+.mff-app .mff-usage__reference {
+	max-width: 32ch;
+}
+
+.mff-app .mff-usage__stale {
+	margin-top: 12px;
+}
+
+.mff-app .mff-usage-table td {
+	vertical-align: top;
+}
+
+.mff-app .mff-issue-hero {
+	display: grid;
+	grid-template-columns: 180px minmax(0, 1fr) auto;
+	align-items: start;
+	gap: 24px;
+	margin-bottom: var(--mff-gap);
+}
+
+.mff-app .mff-issue-hero__preview {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 4 / 3;
+	border: 1px solid var(--mff-border);
+	border-radius: var(--mff-radius-lg);
+	background: linear-gradient(145deg, #eef2f7, #e2e8f0);
+	color: #94a3b8;
+}
+
+.mff-app .mff-issue-hero__preview.has-image {
+	background: var(--mff-surface);
+	padding: 4px;
+}
+
+.mff-app .mff-issue-hero__image {
+	max-width: 100%;
+	max-height: 100%;
+	border-radius: var(--mff-radius-sm);
+	object-fit: contain;
+}
+
+.mff-app .mff-issue-hero__preview .mff-icon {
+	width: 56px;
+	height: 56px;
+	stroke-width: 1.5;
+}
+
+.mff-app .mff-issue-hero__preview.mff-thumb--document {
+	background: linear-gradient(145deg, #fff1f2, #fee2e2);
+	color: #f87171;
+}
+
+.mff-app .mff-issue-hero__body {
+	min-width: 0;
+}
+
+.mff-app .mff-title--file {
+	margin-bottom: 8px;
+	font-size: 24px;
+	line-height: 32px;
+	overflow-wrap: anywhere;
+}
+
+.mff-app .mff-field-label {
+	display: block;
+	margin: 18px 0 6px;
+	color: var(--mff-text-muted);
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.mff-app .mff-copy-field {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding-inline-end: 4px;
+	border: 1px solid var(--mff-border);
+	border-radius: var(--mff-radius);
+	background: var(--mff-bg);
+}
+
+.mff-app .mff-copy-field .mff-input {
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	text-overflow: ellipsis;
+}
+
+.mff-app .mff-issue-hero__actions {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 8px;
+	max-width: 260px;
+}
+
+.mff-app .mff-issue-hero__hint {
+	color: var(--mff-text-muted);
+	font-size: 12px;
+	line-height: 17px;
+	text-align: end;
+}
+
+.mff-app .mff-meta-cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+	margin-bottom: var(--mff-gap);
+}
+
+.mff-app .mff-meta {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 16px 20px;
+}
+
+.mff-app .mff-meta__number {
+	font-size: 18px;
+	font-variant-numeric: tabular-nums;
+}
+
+.mff-app .mff-meta__text {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.mff-app .mff-meta__value {
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 22px;
+}
+
+.mff-app .mff-meta__label {
+	color: var(--mff-text-muted);
+	font-size: 13px;
+}
+
+.mff-app .mff-insights {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+	margin-bottom: 28px;
+}
+
+.mff-app .mff-insight {
+	display: flex;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 20px 24px;
+}
+
+.mff-app .mff-insight__title {
+	margin: 0 0 4px;
+	padding: 0;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 24px;
+}
+
+.mff-app .mff-insight__text {
+	color: var(--mff-text-muted);
+}
+
+.mff-app .mff-insight .mff-btn {
+	margin-top: 14px;
+}
+
+.mff-app .mff-tabs__list {
+	display: flex;
+	gap: 28px;
+	margin-bottom: 16px;
+	overflow-x: auto;
+	border-bottom: 1px solid var(--mff-border);
+}
+
+.mff-app .mff-tabs__tab {
+	position: relative;
+	margin: 0;
+	padding: 12px 0;
+	border: 0;
+	background: transparent;
+	color: var(--mff-text-muted);
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.mff-app .mff-tabs__tab:hover {
+	color: var(--mff-text);
+}
+
+.mff-app .mff-tabs__tab[aria-selected="true"] {
+	color: var(--mff-blue-strong);
+}
+
+.mff-app .mff-tabs__tab[aria-selected="true"]::after {
+	position: absolute;
+	right: 0;
+	bottom: -1px;
+	left: 0;
+	height: 2px;
+	border-radius: 2px 2px 0 0;
+	background: var(--mff-blue-strong);
+	content: "";
+}
+
+.mff-app .mff-tabs__panel:focus-visible {
+	border-radius: var(--mff-radius-lg);
+}
+
+.mff-app .mff-details {
+	margin: 0;
+	padding: 8px 24px;
+}
+
+.mff-app .mff-details__row {
+	display: grid;
+	grid-template-columns: 180px minmax(0, 1fr);
+	gap: 16px;
+	padding: 12px 0;
+}
+
+.mff-app .mff-details__row + .mff-details__row {
+	border-top: 1px solid var(--mff-border);
+}
+
+.mff-app .mff-details dt {
+	color: var(--mff-text-muted);
+}
+
+.mff-app .mff-details dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+/* -------------------------------------------------------------------------
+ * Settings
+ * ---------------------------------------------------------------------- */
+
+.mff-app .mff-settings {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	align-items: start;
+	gap: var(--mff-gap);
+	max-width: 1040px;
+}
+
+.mff-app .mff-subnav__list {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mff-app .mff-subnav__list li {
+	margin: 0;
+}
+
+.mff-app .mff-subnav__link {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 14px;
+	border-radius: var(--mff-radius);
+	color: var(--mff-neutral-text);
+	font-weight: 500;
+	text-decoration: none;
+}
+
+.mff-app .mff-subnav__link .mff-icon {
+	width: 18px;
+	height: 18px;
+	color: var(--mff-text-muted);
+}
+
+.mff-app .mff-subnav__link:hover {
+	background: var(--mff-neutral-soft);
+	color: var(--mff-text);
+}
+
+.mff-app .mff-subnav__link.is-active {
+	background: var(--mff-blue-light);
+	color: var(--mff-blue-strong);
+}
+
+.mff-app .mff-subnav__link.is-active .mff-icon {
+	color: var(--mff-blue-strong);
+}
+
+.mff-app .mff-settings__panel {
+	padding: 24px 28px 8px;
+}
+
+.mff-app .mff-settings__panel + .mff-settings__panel {
+	margin-top: var(--mff-gap);
+}
+
+.mff-app .mff-settings__panel.is-hidden {
+	display: none;
+}
+
+.mff-app .mff-settings__panel .mff-card__title {
+	margin-bottom: 12px;
+}
+
+.mff-app .mff-setting {
+	display: grid;
+	grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+	gap: 8px 24px;
+	padding: 18px 0;
+}
+
+.mff-app .mff-setting + .mff-setting {
+	border-top: 1px solid var(--mff-border);
+}
+
+.mff-app .mff-setting__label {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	min-height: 28px;
+}
+
+.mff-app .mff-setting__label label {
+	color: var(--mff-text);
+	font-weight: 500;
+}
+
+.mff-app .mff-setting__control {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.mff-app .mff-setting__control .mff-select {
+	max-width: 320px;
+}
+
+.mff-app .mff-help {
+	color: var(--mff-text-muted);
+	font-size: 13px;
+}
+
+.mff-app .mff-help .mff-link {
+	margin-inline-start: 4px;
+}
+
+.mff-app .mff-help--caution {
+	color: var(--mff-warning-text);
+}
+
+.mff-app .mff-toggle {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+}
+
+.mff-app .mff-toggle__input {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.mff-app .mff-toggle__input:disabled {
+	opacity: 0; /* Beats WordPress core's input[type=checkbox]:disabled opacity. */
+	cursor: not-allowed;
+}
+
+.mff-app .mff-toggle__track {
+	position: relative;
+	display: inline-block;
+	width: 46px;
+	height: 26px;
+	border-radius: 999px;
+	background: #cbd5e1;
+	transition: background-color 0.2s ease;
+}
+
+.mff-app .mff-toggle__thumb {
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+	transition: transform 0.2s ease;
+}
+
+.mff-app .mff-toggle__input:checked + .mff-toggle__track {
+	background: var(--mff-blue-strong);
+}
+
+.mff-app .mff-toggle__input:checked + .mff-toggle__track .mff-toggle__thumb {
+	transform: translateX(20px);
+}
+
+.rtl .mff-app .mff-toggle__input:checked + .mff-toggle__track .mff-toggle__thumb {
+	transform: translateX(-20px);
+}
+
+.rtl .mff-app .mff-toggle__thumb {
+	right: 3px;
+	left: auto;
+}
+
+.mff-app .mff-toggle__input:focus-visible + .mff-toggle__track {
+	box-shadow: var(--mff-focus);
+}
+
+.mff-app .mff-toggle__input:disabled + .mff-toggle__track {
+	background: #e2e8f0;
+}
+
+.mff-app .mff-settings__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 12px 16px;
+	margin-top: var(--mff-gap);
+}
+
+.mff-app .mff-inline-notice {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	border-radius: var(--mff-radius);
+	font-weight: 500;
+}
+
+.mff-app .mff-inline-notice[hidden] {
+	display: none;
+}
+
+.mff-app .mff-inline-notice.is-success {
+	background: var(--mff-success-soft);
+	color: var(--mff-success-text);
+}
+
+.mff-app .mff-inline-notice.is-error {
+	background: var(--mff-danger-soft);
+	color: var(--mff-danger-text);
+}
+
+.mff-app .mff-btn.is-busy {
+	cursor: progress;
+}
+
+.mff-app .mff-btn.is-busy .mff-icon {
+	display: none;
+}
+
+.mff-app .mff-btn.is-busy::before {
+	width: 16px;
+	height: 16px;
+	border: 2px solid currentcolor;
+	border-inline-end-color: transparent;
+	border-radius: 50%;
+	content: "";
+	animation: mff-spin 0.8s linear infinite;
+}
+
+@keyframes mff-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * Responsive: app width (container queries, independent of the WP menu state)
+ * ---------------------------------------------------------------------- */
+
+/* Narrow app: navigation moves to its own full-width, horizontally scrollable row. */
+/* Laptop-sized app: five sections plus the brand and the actions still fit on one row, but only
+   with tighter pills — a second row would double the height of the chrome (ADR-021). */
+@container mff-app (max-width: 1140px) {
+
+	.mff-app .mff-appbar {
+		gap: 10px 18px;
+		padding: 12px 24px;
+	}
+
+	.mff-app .mff-appnav__link {
+		gap: 6px;
+		padding: 0 10px;
+		font-size: 13px;
+	}
+
+	.mff-app .mff-appnav__link .mff-icon {
+		width: 16px;
+		height: 16px;
+	}
+}
+
+@container mff-app (max-width: 980px) {
+
+	.mff-app .mff-appbar {
+		padding: 10px 28px 0;
+	}
+
+	.mff-app .mff-appnav {
+		flex-basis: 100%;
+		order: 3;
+		margin: 0 -28px;
+		padding: 0 22px 8px;
+		overflow-x: auto;
+		scrollbar-width: thin;
+	}
+
+	.mff-app .mff-main {
+		padding: 28px 28px 40px;
+	}
+}
+
+/* Phone-sized app. */
+@container mff-app (max-width: 600px) {
+
+	.mff-app .mff-appbar {
+		gap: 8px 12px;
+		padding: 10px 16px 0;
+	}
+
+	.mff-app .mff-appbar__logo {
+		height: 30px;
+	}
+
+	.mff-app .mff-appbar__help-label {
+		display: none;
+	}
+
+	.mff-app .mff-appbar__actions .mff-btn--pro span:not(.screen-reader-text) {
+		display: none;
+	}
+
+	.mff-app .mff-appnav {
+		margin: 0 -16px;
+		padding: 0 10px 8px;
+	}
+
+	.mff-app .mff-main {
+		padding: 20px 16px 32px;
+	}
+}
+
+/* Content width breakpoints. */
+@container mff-main (max-width: 900px) {
+
+	/* Keep the file, its issue, status, usage and actions; type and date live on the detail view. */
+	.mff-app .mff-table--issues th:nth-child(5),
+	.mff-app .mff-table--issues td:nth-child(5),
+	.mff-app .mff-table--issues th:nth-child(6),
+	.mff-app .mff-table--issues td:nth-child(6) {
+		display: none;
+	}
+}
+
+@container mff-main (max-width: 820px) {
+
+	.mff-app .mff-stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.mff-app .mff-dashboard-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.mff-app .mff-action-list--grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* The score and what is behind it stack, so the explanation keeps its own line. */
+	.mff-app .mff-health-card {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.mff-app .mff-health-card__facts {
+		padding-top: 20px;
+		padding-left: 0;
+		border-top: 1px solid var(--mff-border);
+		border-left: 0;
+	}
+
+	.mff-app .mff-issue-hero {
+		grid-template-columns: 140px minmax(0, 1fr);
+	}
+
+	.mff-app .mff-issue-hero__actions {
+		grid-column: 1 / -1;
+		align-items: flex-start;
+		max-width: none;
+	}
+
+	.mff-app .mff-issue-hero__hint {
+		text-align: start;
+	}
+
+	.mff-app .mff-settings {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.mff-app .mff-subnav__list {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+}
+
+@container mff-main (max-width: 640px) {
+
+	.mff-app .mff-welcome__steps {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 12px;
+	}
+
+	.mff-app .mff-meta-cards,
+	.mff-app .mff-insights,
+	.mff-app .mff-sources__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.mff-app .mff-scan-counters {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.mff-app .mff-scan-progress,
+	.mff-app .mff-scan-result {
+		padding: 20px;
+	}
+
+	.mff-app .mff-scan-progress__actions .mff-btn,
+	.mff-app .mff-scan-result__actions .mff-btn {
+		flex: 1 1 auto;
+	}
+
+	.mff-app .mff-setting {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.mff-app .mff-welcome__art {
+		display: none;
+	}
+
+	/* Stack table rows into cards. */
+	.mff-app .mff-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.mff-app .mff-table,
+	.mff-app .mff-table tbody,
+	.mff-app .mff-table tr,
+	.mff-app .mff-table td {
+		display: block;
+		width: 100%;
+	}
+
+	.mff-app .mff-table tr {
+		padding: 12px 16px;
+		border-bottom: 1px solid var(--mff-border);
+	}
+
+	.mff-app .mff-table tbody tr:last-child {
+		border-bottom: 0;
+	}
+
+	.mff-app .mff-table td,
+	.mff-app .mff-table--compact td {
+		display: flex;
+		height: auto;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 6px 0;
+		border: 0;
+		text-align: end;
+	}
+
+	.mff-app .mff-table td[data-label]::before {
+		color: var(--mff-text-muted);
+		font-size: 13px;
+		font-weight: 500;
+		text-align: start;
+		content: attr(data-label);
+	}
+
+	.mff-app .mff-table .mff-table__actions {
+		justify-content: flex-end;
+		width: 100%;
+	}
+
+	.mff-app .mff-truncate {
+		max-width: none;
+		white-space: normal;
+		overflow-wrap: anywhere;
+	}
+
+	/* Stacked rows are as wide as the card, so the table needs no minimum and nothing scrolls. */
+	.mff-app .mff-repairs-table {
+		min-width: 0;
+	}
+
+	.mff-app .mff-repairs-table td:nth-child(1),
+	.mff-app .mff-repairs-table td:nth-child(2),
+	.mff-app .mff-repairs-table td:nth-child(3),
+	.mff-app .mff-repairs-table td:nth-child(4),
+	.mff-app .mff-repairs-table td:nth-child(5),
+	.mff-app .mff-repairs-table td:nth-child(6),
+	.mff-app .mff-repairs-table td:nth-child(7) {
+		min-width: 0;
+		white-space: normal;
+	}
+}
+
+@container mff-main (max-width: 440px) {
+
+	.mff-app .mff-candidate {
+		grid-template-columns: 56px minmax(0, 1fr);
+	}
+
+	.mff-app .mff-candidate__use {
+		grid-column: 1 / -1;
+		justify-self: stretch;
+	}
+
+	.mff-app .mff-stats {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.mff-app .mff-issue-hero {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.mff-app .mff-issue-hero__preview {
+		max-width: 160px;
+	}
+
+	.mff-app .mff-details__row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2px;
+	}
+
+	.mff-app .mff-page-header__actions,
+	.mff-app .mff-page-header__actions .mff-btn {
+		width: 100%;
+	}
+
+	.mff-app .mff-repair__actions,
+	.mff-app .mff-repair__actions .mff-btn,
+	.mff-app .mff-repair__pick .mff-btn {
+		width: 100%;
+		justify-content: center;
+	}
+
+	.mff-app .mff-change__values {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* Phone: keep the padding, lose a little of it, so the cards still breathe on a small screen. */
+	.mff-app .mff-repair,
+	.mff-app .mff-repair-changes,
+	.mff-app .mff-repair-history {
+		padding: 20px 16px;
+	}
+
+	.mff-app .mff-health-card {
+		padding: 20px 16px;
+	}
+
+	.mff-app .mff-health-card__score {
+		gap: 16px;
+	}
+
+	.mff-app .mff-ring--lg {
+		width: 76px;
+		height: 76px;
+	}
+
+	.mff-app .mff-mini-list__link {
+		padding: 12px 16px;
+	}
+
+	.mff-app .mff-panel__footer {
+		padding: 12px 16px 16px;
+	}
+
+	.mff-app .mff-repair__choice {
+		padding: 14px 14px;
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * Accessibility preferences
+ * ---------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+	.mff-app *,
+	.mff-app *::before,
+	.mff-app *::after {
+		transition-duration: 0.01ms !important; /* Respect the user's motion preference over component transitions. */
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}
+
+@media (forced-colors: active) {
+
+	.mff-app .mff-badge,
+	.mff-app .mff-pill,
+	.mff-app .mff-toggle__track,
+	.mff-app .mff-appnav__link.is-active {
+		border: 1px solid CanvasText;
+	}
+}

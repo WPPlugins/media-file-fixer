@@ -1,0 +1,2981 @@
+# Copyright (C) 2026 Potens Digital
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Media File Fixer 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/media-file-fixer\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-09T12:39:54+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: media-file-fixer\n"
+
+#. Plugin Name of the plugin
+#: media-file-fixer.php
+#: includes/Core/Edition.php:72
+#: includes/Privacy/PrivacyPolicy.php:41
+msgid "Media File Fixer"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: media-file-fixer.php
+msgid "https://mediafilefixer.com/"
+msgstr ""
+
+#. Description of the plugin
+#: media-file-fixer.php
+msgid "Find broken images and media files, see everywhere they are used, understand why they broke, and repair them safely."
+msgstr ""
+
+#. Author of the plugin
+#: media-file-fixer.php
+msgid "Potens Digital"
+msgstr ""
+
+#. Author URI of the plugin
+#: media-file-fixer.php
+msgid "https://potensdigital.com/"
+msgstr ""
+
+#. translators: %d: Attachment ID.
+#: includes/Admin/IssueOverview.php:575
+#, php-format
+msgid "Media Library item #%d"
+msgstr ""
+
+#: includes/Admin/Menu.php:121
+#: includes/Admin/Menu.php:122
+#: templates/admin/partials/appbar.php:64
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/Admin/Navigation.php:33
+#: includes/Admin/Screens/DashboardScreen.php:97
+#: includes/Admin/Screens/DashboardScreen.php:147
+msgid "Dashboard"
+msgstr ""
+
+#: includes/Admin/Navigation.php:40
+#: includes/Admin/Screens/DashboardScreen.php:268
+#: includes/Admin/Screens/ScanScreen.php:76
+msgid "Scan"
+msgstr ""
+
+#: includes/Admin/Navigation.php:47
+#: includes/Admin/Screens/IssuesScreen.php:86
+#: templates/admin/screens/issues.php:126
+msgid "Issues"
+msgstr ""
+
+#: includes/Admin/Navigation.php:54
+#: includes/Admin/Screens/DashboardScreen.php:216
+#: includes/Admin/Screens/RepairHistoryScreen.php:67
+#: includes/Admin/Screens/RepairHistoryScreen.php:161
+#: includes/Admin/Screens/RepairHistoryScreen.php:206
+msgid "Repair History"
+msgstr ""
+
+#: includes/Admin/Navigation.php:61
+#: includes/Admin/Screens/DashboardScreen.php:230
+#: includes/Admin/Screens/SettingsScreen.php:74
+#: includes/Admin/Screens/SettingsScreen.php:141
+msgid "Settings"
+msgstr ""
+
+#: includes/Admin/RepairOverview.php:296
+msgid "Not changed"
+msgstr ""
+
+#: includes/Admin/RepairOverview.php:297
+msgid "Changed"
+msgstr ""
+
+#: includes/Admin/RepairOverview.php:298
+#: includes/Admin/Screens/RepairHistoryScreen.php:307
+#: includes/Repair/RepairPresenter.php:149
+#: includes/Scanner/ScanStatus.php:98
+msgid "Failed"
+msgstr ""
+
+#: includes/Admin/RepairOverview.php:299
+msgid "Skipped"
+msgstr ""
+
+#: includes/Admin/RepairOverview.php:300
+#: includes/Admin/Screens/RepairHistoryScreen.php:308
+#: includes/Repair/RepairPresenter.php:151
+msgid "Undone"
+msgstr ""
+
+#. translators: 1: First location, 2: Number of further locations.
+#: includes/Admin/RepairOverview.php:331
+#, php-format
+msgid "%1$s and %2$s more"
+msgid_plural "%1$s and %2$s more"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Content ID.
+#: includes/Admin/RepairOverview.php:346
+#: includes/Repair/Actions/ReferenceRepair.php:1794
+#: includes/Repair/RepairPresenter.php:89
+#: includes/Repair/RollbackService.php:430
+#, php-format
+msgid "Item #%d"
+msgstr ""
+
+#. translators: 1: File name, 2: Image size name.
+#: includes/Admin/RepairOverview.php:353
+#, php-format
+msgid "%1$s · image size “%2$s”"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:90
+msgid "Dashboard — Media File Fixer"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:148
+msgid "Keep your media files healthy and your website running smoothly."
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:151
+#: includes/Admin/Screens/DashboardScreen.php:263
+#: includes/Admin/Screens/DashboardScreen.php:504
+msgid "View Scan Progress"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:151
+#: includes/Admin/Screens/DashboardScreen.php:202
+msgid "Scan Website"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:166
+msgid "Broken Files"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:169
+#: includes/Admin/Screens/DashboardScreen.php:209
+msgid "View Issues"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:174
+msgid "At Risk Files"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:177
+#: includes/Admin/Screens/DashboardScreen.php:185
+msgid "View Details"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:182
+msgid "Could Not Verify"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:190
+msgid "Healthy Files"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:193
+msgid "View Media"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:203
+msgid "Check for broken media files"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:210
+msgid "See and fix detected problems"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:217
+msgid "Review and undo past repairs"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:223
+#: includes/Admin/Screens/ScanScreen.php:335
+msgid "Media Library"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:224
+msgid "Browse all media files"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:231
+msgid "Configure scan and repair options"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:252
+msgid "Media File Fixer looks through your posts, pages and Media Library for every image, document and file they use, then checks whether those files are really there. Nothing on your site is changed by a scan."
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:255
+msgid "Your first scan is running. You can leave this page — when it finishes, this Dashboard shows the health of your media."
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:257
+msgid "No scan has finished yet, so there is nothing to report. Start a scan to see which of your media files are missing, broken or at risk. Nothing on your site is changed by a scan."
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:261
+msgid "Welcome to Media File Fixer"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:263
+#: templates/admin/screens/scan.php:301
+msgid "Start First Scan"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:269
+msgid "Find every media file your content uses."
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:273
+msgid "Diagnose"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:274
+msgid "See what is broken, why, and where it is used."
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:278
+#: includes/Admin/Screens/RepairHistoryScreen.php:266
+#: templates/admin/screens/issue-detail.php:346
+#: templates/admin/screens/issue-detail.php:356
+#: templates/admin/screens/repairs.php:80
+#: templates/admin/screens/repairs.php:93
+#: assets/js/issues.js:509
+msgid "Repair"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:279
+msgid "Fix one location at a time, with an undo."
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:302
+msgid "Media Health Score"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:305
+msgid "Calculated after your first scan"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:305
+msgid "No media file has been checked yet"
+msgstr ""
+
+#. translators: %s: Number of media files.
+#: includes/Admin/Screens/DashboardScreen.php:309
+#, php-format
+msgid "Based on the %s media file that was checked. Each file counts once, however often it is used."
+msgid_plural "Based on the %s media files that were checked. Each file counts once, however often it is used."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Number of broken files.
+#: includes/Admin/Screens/DashboardScreen.php:329
+#, php-format
+msgid "%s broken file weighs heaviest on the score."
+msgid_plural "%s broken files weigh heaviest on the score."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Number of at-risk files.
+#: includes/Admin/Screens/DashboardScreen.php:334
+#, php-format
+msgid "%s file is at risk, which costs less than a broken one."
+msgid_plural "%s files are at risk, which costs less than a broken one."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Number of files that could not be verified.
+#: includes/Admin/Screens/DashboardScreen.php:339
+#, php-format
+msgid "%s file could not be verified, so it is not counted as healthy."
+msgid_plural "%s files could not be verified, so they are not counted as healthy."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Number of files that were not checked.
+#: includes/Admin/Screens/DashboardScreen.php:344
+#, php-format
+msgid "%s file was not checked and is left out of the score entirely."
+msgid_plural "%s files were not checked and are left out of the score entirely."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Screens/DashboardScreen.php:348
+msgid "Every media file that was checked is healthy."
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:376
+msgid "Critical Issues"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:380
+msgid "View all critical issues"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:390
+msgid "No critical issues"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:391
+msgid "Nothing needs urgent attention in the media that was checked."
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:409
+msgid "(file removed)"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:418
+msgid "Recent Repairs"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:420
+msgid "View repair history"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:424
+#: includes/Admin/Screens/RepairHistoryScreen.php:180
+msgid "No repairs yet"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:425
+msgid "Repairs you run from an issue appear here, with a way to undo them."
+msgstr ""
+
+#. translators: %s: Number of external files.
+#: includes/Admin/Screens/DashboardScreen.php:445
+#, php-format
+msgid "%s external file could not be verified. It is not counted as healthy or broken."
+msgid_plural "%s external files could not be verified. They are not counted as healthy or broken."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Screens/DashboardScreen.php:446
+msgid "View details"
+msgstr ""
+
+#. translators: 1: Date, 2: Time.
+#: includes/Admin/Screens/DashboardScreen.php:483
+#, php-format
+msgid "Started %1$s at %2$s"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:489
+#: templates/admin/screens/scan.php:94
+#: templates/admin/screens/scan.php:193
+msgid "Items checked"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:493
+#: templates/admin/screens/scan.php:106
+#: templates/admin/screens/scan.php:197
+msgid "References found"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:497
+#: templates/admin/screens/scan.php:110
+#: templates/admin/screens/scan.php:201
+msgid "Media files found"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:501
+#: templates/admin/screens/scan.php:114
+#: templates/admin/screens/scan.php:205
+msgid "Issues found"
+msgstr ""
+
+#: includes/Admin/Screens/DashboardScreen.php:504
+msgid "View Scan"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:79
+msgid "Issues — Media File Fixer"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:134
+msgid "Most recently detected"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:135
+msgid "Oldest first"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:136
+msgid "Most severe first"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:137
+msgid "File name (A–Z)"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:223
+msgid "All"
+msgstr ""
+
+#. translators: 1: Name of a filter (a status, a result or a group of issues), 2: How many items match it.
+#: includes/Admin/Screens/IssuesScreen.php:268
+#: includes/Admin/Screens/RepairHistoryScreen.php:323
+#: templates/admin/screens/issues.php:34
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:278
+msgid "Media Issues"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:279
+msgid "View and fix all detected media file issues."
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:282
+#: templates/admin/screens/scan.php:259
+msgid "Scan Again"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:297
+msgid "This site"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:298
+msgid "Another website"
+msgstr ""
+
+#. translators: %s: Number of issues matching the filters.
+#: includes/Admin/Screens/IssuesScreen.php:305
+#, php-format
+msgid "%s issue matches these filters."
+msgid_plural "%s issues match these filters."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Screens/IssuesScreen.php:310
+msgid "No issues match these filters"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:311
+msgid "Try a different search, status or filter combination."
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:312
+#: templates/admin/screens/issues.php:102
+#: templates/admin/screens/repairs.php:64
+msgid "Clear filters"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:316
+msgid "No ignored issues. Ignoring an issue keeps it out of the open list while the problem is still there."
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:317
+msgid "No resolved issues yet. Issues move here once a scan or a re-check no longer finds them."
+msgstr ""
+
+#. translators: 1: Current page, 2: Total pages.
+#: includes/Admin/Screens/IssuesScreen.php:322
+#: includes/Admin/Screens/IssuesScreen.php:501
+#: includes/Admin/Screens/RepairHistoryScreen.php:188
+#, php-format
+msgid "Page %1$s of %2$s"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:328
+msgid "No open issues"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:329
+msgid "Nothing missing, broken, at risk, or unverifiable was found in the media checked by your scans. Run a scan to check again."
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:330
+msgid "Go to Scan"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:353
+msgid "Unknown issue"
+msgstr ""
+
+#. translators: %s: Number of places the file is used.
+#: includes/Admin/Screens/IssuesScreen.php:356
+#, php-format
+msgid "%s location"
+msgid_plural "%s locations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Screens/IssuesScreen.php:357
+msgid "Not used in scanned content"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:358
+#: includes/Diagnosis/IssueTypes.php:151
+msgid "External"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:378
+#: includes/Admin/Screens/IssuesScreen.php:384
+msgid "Back to Issues"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:382
+msgid "Issue not found"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:383
+msgid "This issue may have been resolved or removed. Return to the issues list to see current problems."
+msgstr ""
+
+#. translators: %s: Number of usage locations.
+#: includes/Admin/Screens/IssuesScreen.php:419
+#: includes/Rest/IssuesController.php:300
+#, php-format
+msgid "Usage Locations (%s)"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:421
+msgid "Check the file at its source and upload it again if it is gone."
+msgstr ""
+
+#. translators: %s: Number of times the file is referenced in one content item.
+#: includes/Admin/Screens/IssuesScreen.php:478
+#, php-format
+msgid "%s occurrence"
+msgid_plural "%s occurrences"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: Number of usage locations, 2: Number of content items.
+#: includes/Admin/Screens/IssuesScreen.php:489
+#, php-format
+msgid "Used in %1$s location across %2$s content item."
+msgid_plural "Used in %1$s locations across %2$s content items."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Number of locations that no longer reference the file.
+#: includes/Admin/Screens/IssuesScreen.php:493
+#, php-format
+msgid "%s location stopped referencing this file. It is kept for history and is not counted above."
+msgid_plural "%s locations stopped referencing this file. They are kept for history and are not counted above."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Screens/IssuesScreen.php:496
+msgid "This file is in your Media Library but is not used in any scanned content. That is information only, not a problem."
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:497
+msgid "No usage locations have been recorded for this file."
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:565
+msgid "Repair this issue"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:570
+msgid "You always see exactly what a repair will do, and nothing runs until you confirm."
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:571
+msgid "Run this repair now?"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:572
+msgid "Yes, repair now"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:573
+#: includes/Admin/Screens/RepairHistoryScreen.php:245
+msgid "Cancel"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:574
+msgid "Preview Repair"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:578
+msgid "Recommended Repair"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:579
+msgid "Other Repair Options"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:580
+msgid "Recommended"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:582
+msgid "Choose location"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:583
+msgid "This repair changes"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:590
+msgid "Repair All Locations"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:592
+msgid "Choose a replacement file"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:593
+#: includes/Admin/Screens/IssuesScreen.php:606
+msgid "Use this file"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:595
+msgid "Choose or upload a replacement"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:596
+msgid "Or choose a file yourself"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:598
+#: includes/Repair/Actions/ReplaceWithLibraryFile.php:48
+msgid "Choose or upload a file"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:599
+msgid "Choose another file from Media Library"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:602
+msgid "Recommended replacements"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:603
+msgid "Files in your Media Library that look like the missing one. Choosing one shows you exactly what the repair would do; nothing changes until you confirm."
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:604
+msgid "No confident replacement suggestions found."
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:605
+msgid "Nothing in your Media Library looks enough like the missing file to recommend. Choose or upload the right file yourself."
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:607
+msgid "Enter the correct URL"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:608
+msgid "Checking what this repair would do…"
+msgstr ""
+
+#. translators: 1: Width in pixels. 2: Height in pixels.
+#: includes/Admin/Screens/IssuesScreen.php:625
+#, php-format
+msgid "%1$s × %2$s"
+msgstr ""
+
+#. translators: %s: Upload date.
+#: includes/Admin/Screens/IssuesScreen.php:632
+#, php-format
+msgid "Uploaded %s"
+msgstr ""
+
+#. translators: %s: File name.
+#: includes/Admin/Screens/IssuesScreen.php:647
+#, php-format
+msgid "Use this file: %s"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:662
+msgid "Repaired"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:663
+msgid "No longer detected"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:664
+msgid "The file is no longer used"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:665
+msgid "Marked resolved"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:669
+#: includes/Admin/Screens/IssuesScreen.php:730
+msgid "First detected"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:670
+msgid "Last detected"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:671
+#: includes/Admin/Screens/IssuesScreen.php:731
+msgid "Last checked"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:675
+#: includes/Diagnosis/IssuePresenter.php:49
+msgid "Resolved"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:676
+msgid "Reason"
+msgstr ""
+
+#. translators: %s: Number of times the issue came back after being resolved.
+#: includes/Admin/Screens/IssuesScreen.php:681
+msgid "Came back"
+msgstr ""
+
+#. translators: %s: Number of times the issue came back after being resolved.
+#: includes/Admin/Screens/IssuesScreen.php:681
+#, php-format
+msgid "%s time"
+msgid_plural "%s times"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Screens/IssuesScreen.php:703
+#: includes/Admin/Screens/ScanScreen.php:177
+#: includes/Diagnosis/IssuePresenter.php:109
+msgid "Healthy"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:704
+#: includes/Admin/Screens/ScanScreen.php:174
+#: includes/Diagnosis/IssuePresenter.php:110
+msgid "Broken"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:705
+#: includes/Admin/Screens/ScanScreen.php:175
+#: includes/Diagnosis/IssuePresenter.php:111
+msgid "At risk"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:706
+#: includes/Admin/Screens/ScanScreen.php:176
+#: includes/Diagnosis/IssuePresenter.php:112
+msgid "Could not verify"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:707
+#: includes/Admin/Screens/ScanScreen.php:178
+#: includes/Diagnosis/IssuePresenter.php:113
+#: includes/Repair/RepairPresenter.php:154
+#: includes/Repair/RepairPresenter.php:157
+msgid "Not checked"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:708
+#: includes/Diagnosis/IssuePresenter.php:114
+msgid "Not checked yet"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:722
+msgid "File name"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:723
+msgid "URL"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:724
+msgid "Attachment ID"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:725
+msgid "Media Library item"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:726
+msgid "MIME type"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:727
+msgid "Path in uploads"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:728
+msgid "Health"
+msgstr ""
+
+#: includes/Admin/Screens/IssuesScreen.php:729
+msgid "HTTP status"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:60
+msgid "Repair History — Media File Fixer"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:162
+msgid "Everything Media File Fixer has changed on this site, newest first."
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:175
+msgid "No repairs match these filters"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:176
+msgid "Try a different result or search term."
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:181
+msgid "When you repair an issue, exactly what changed is recorded here — including how to undo it."
+msgstr ""
+
+#. translators: %s: Number of repairs.
+#: includes/Admin/Screens/RepairHistoryScreen.php:184
+#, php-format
+msgid "%s repair"
+msgid_plural "%s repairs"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:210
+#: includes/Admin/Screens/RepairHistoryScreen.php:215
+#: includes/Admin/Screens/RepairHistoryScreen.php:228
+msgid "Back to Repair History"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:213
+msgid "Repair not found"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:214
+#: includes/Rest/RepairsController.php:186
+msgid "This repair is not in your history."
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:240
+msgid "Undo this repair"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:241
+msgid "This puts back exactly what was there before. You see what will happen before anything changes."
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:242
+msgid "Preview Undo"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:243
+msgid "Undo this repair now?"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:244
+msgid "Yes, undo it"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:246
+#: assets/js/repairs.js:40
+msgid "Checking what undoing this would do…"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:247
+#: includes/Repair/RollbackService.php:132
+msgid "This repair cannot be undone. It did not replace anything, so there is no earlier version to put back."
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:249
+msgid "What changed"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:250
+msgid "Before"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:251
+msgid "After"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:252
+msgid "(nothing)"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:265
+#: templates/admin/screens/issue-detail.php:345
+#: templates/admin/screens/issue-detail.php:355
+#: templates/admin/screens/repairs.php:79
+#: templates/admin/screens/repairs.php:92
+#: assets/js/issues.js:508
+msgid "When"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:267
+#: includes/Media/MediaTypes.php:47
+#: includes/Usage/UsageLabels.php:131
+#: templates/admin/screens/issues.php:132
+#: templates/admin/screens/issues.php:144
+#: templates/admin/screens/repairs.php:81
+#: templates/admin/screens/repairs.php:94
+msgid "File"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:268
+#: templates/admin/screens/issue-detail.php:403
+#: templates/admin/screens/issue-detail.php:423
+#: templates/admin/screens/repairs.php:82
+#: templates/admin/screens/repairs.php:97
+msgid "Where"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:269
+#: templates/admin/screens/issue-detail.php:347
+#: templates/admin/screens/issue-detail.php:357
+#: templates/admin/screens/repairs.php:83
+#: templates/admin/screens/repairs.php:98
+#: assets/js/issues.js:510
+msgid "Result"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:270
+#: templates/admin/screens/issue-detail.php:348
+#: templates/admin/screens/issue-detail.php:363
+#: templates/admin/screens/repairs.php:84
+#: templates/admin/screens/repairs.php:101
+#: assets/js/issues.js:511
+msgid "Check"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:271
+#: templates/admin/screens/issue-detail.php:349
+#: templates/admin/screens/issue-detail.php:364
+#: templates/admin/screens/repairs.php:85
+#: templates/admin/screens/repairs.php:102
+#: assets/js/issues.js:512
+msgid "By"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:275
+msgid "Problem"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:305
+#: includes/Repair/RepairPresenter.php:147
+msgid "Completed"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:306
+#: includes/Repair/RepairPresenter.php:148
+msgid "Partly done"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:309
+#: includes/Repair/RepairPresenter.php:150
+#: includes/Scanner/ScanStatus.php:99
+msgid "Cancelled"
+msgstr ""
+
+#: includes/Admin/Screens/RepairHistoryScreen.php:315
+msgid "All results"
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:69
+msgid "Scan — Media File Fixer"
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:110
+#: includes/Admin/Screens/ScanScreen.php:112
+msgid "Scan Your Website"
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:110
+#: includes/Admin/Screens/ScanScreen.php:112
+msgid "Find missing, broken, and at-risk media across your content and Media Library."
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:111
+msgid "Scanning Your Website"
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:111
+msgid "Media File Fixer is finding and checking the media used across your site."
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:158
+msgid "You can leave this page while the scan runs. Background progress may depend on your WordPress site’s scheduled task activity."
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:159
+msgid "Scanning is fastest while this page stays open. A scan never changes your content or files."
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:161
+msgid "Cancel this scan? Media found so far is kept, but the results will be incomplete."
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:162
+#: includes/Rest/ScansController.php:386
+msgid "Select at least one thing to scan."
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:222
+#: assets/js/scan.js:53
+msgid "< 1 s"
+msgstr ""
+
+#. translators: %s: Number of seconds.
+#: includes/Admin/Screens/ScanScreen.php:227
+#: assets/js/scan.js:58
+#, php-format,js-format
+msgid "%s s"
+msgstr ""
+
+#. translators: 1: Minutes, 2: Seconds.
+#: includes/Admin/Screens/ScanScreen.php:232
+#: assets/js/scan.js:63
+#, php-format,js-format
+msgid "%1$s min %2$s s"
+msgstr ""
+
+#. translators: 1: Hours, 2: Minutes.
+#: includes/Admin/Screens/ScanScreen.php:236
+#: assets/js/scan.js:67
+#, php-format,js-format
+msgid "%1$s h %2$s min"
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:287
+#: assets/js/scan.js:79
+msgid "Done"
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:288
+#: assets/js/scan.js:80
+msgid "In progress"
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:289
+#: includes/Admin/Screens/ScanScreen.php:297
+#: assets/js/scan.js:81
+#: assets/js/scan.js:87
+msgid "Pending"
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:290
+#: assets/js/scan.js:82
+msgid "Stopped"
+msgstr ""
+
+#. translators: 1: Items processed, 2: Total items.
+#: includes/Admin/Screens/ScanScreen.php:302
+#: assets/js/scan.js:91
+#, php-format,js-format
+msgid "%1$s / %2$s"
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:321
+msgid "Posts"
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:322
+msgid "Images and files used in posts, including drafts and scheduled posts."
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:328
+msgid "Pages"
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:329
+msgid "Images and files used on your pages."
+msgstr ""
+
+#: includes/Admin/Screens/ScanScreen.php:336
+msgid "Every attachment, including files not used anywhere yet."
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:67
+msgid "Settings — Media File Fixer"
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:111
+msgid "Scan Schedule"
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:112
+msgid "Manual scans only"
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:113
+msgid "Scheduled scans are available in Media File Fixer Pro."
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:118
+msgid "Email Notifications"
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:119
+msgid "Get notified when new issues are found. Available in Media File Fixer Pro."
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:142
+msgid "Configure how Media File Fixer scans and manages your media files."
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:144
+msgid "Save Settings"
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:148
+msgid "General"
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:149
+msgid "General Settings"
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:155
+msgid "Advanced"
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:156
+msgid "Advanced Settings"
+msgstr ""
+
+#: includes/Admin/ViewRenderer.php:117
+msgid "Media File Fixer could not check its database tables."
+msgstr ""
+
+#: includes/Core/Edition.php:71
+msgid "Media File Fixer Pro"
+msgstr ""
+
+#: includes/Core/Settings.php:55
+msgid "Check external media URLs"
+msgstr ""
+
+#: includes/Core/Settings.php:56
+msgid "When enabled, Media File Fixer sends requests to external media URLs found on your site to check whether those files are available. These requests are sent directly to the third-party servers hosting those files, which see your server’s IP address and the address of the file. While this is off, no request is sent and those files are reported as Not Checked."
+msgstr ""
+
+#: includes/Core/Settings.php:61
+msgid "Check Thumbnails"
+msgstr ""
+
+#: includes/Core/Settings.php:62
+msgid "Verify the generated image sizes (thumbnails) of Media Library images."
+msgstr ""
+
+#: includes/Core/Settings.php:67
+msgid "Auto-suggest Replacements"
+msgstr ""
+
+#: includes/Core/Settings.php:68
+msgid "Suggest similar files from your Media Library when a file is missing."
+msgstr ""
+
+#: includes/Core/Settings.php:73
+msgid "Debug Logging"
+msgstr ""
+
+#: includes/Core/Settings.php:74
+msgid "Write diagnostic messages to the PHP error log. Leave off unless troubleshooting."
+msgstr ""
+
+#: includes/Core/Settings.php:79
+msgid "Delete Data on Uninstall"
+msgstr ""
+
+#: includes/Core/Settings.php:80
+msgid "Remove Media File Fixer settings, scan results and history when the plugin is deleted. Your media files are never deleted."
+msgstr ""
+
+#: includes/Database/DatabaseStatus.php:76
+msgid "The Media File Fixer database was created by a newer version of the plugin. Update Media File Fixer to continue; your data has not been changed."
+msgstr ""
+
+#: includes/Database/DatabaseStatus.php:83
+msgid "Media File Fixer could not update its database tables. It will retry automatically in a few minutes. If this keeps happening, check that the database user can create and alter tables."
+msgstr ""
+
+#: includes/Database/DatabaseStatus.php:90
+msgid "Some Media File Fixer database tables are missing. Deactivate and reactivate the plugin to recreate them."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:31
+msgid "The file does not exist on the server."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:33
+msgid "The Media Library item has no file attached."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:35
+msgid "This generated image size is listed for the image, but its file is missing."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:37
+msgid "This image size is no longer listed for the image and its file is missing."
+msgstr ""
+
+#. translators: %s: Comma-separated image size names.
+#: includes/Diagnosis/CauseLabels.php:40
+#, php-format
+msgid "Files are missing for these image sizes: %s."
+msgstr ""
+
+#. translators: %s: Comma-separated image size names.
+#: includes/Diagnosis/CauseLabels.php:43
+#, php-format
+msgid "These registered image sizes were never generated: %s."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:45
+msgid "WordPress has no size information (metadata) for this image, so no thumbnails or responsive sizes are available."
+msgstr ""
+
+#. translators: %d: Attachment ID.
+#: includes/Diagnosis/CauseLabels.php:48
+#, php-format
+msgid "Media Library item #%d no longer exists."
+msgstr ""
+
+#. translators: %d: Post ID.
+#: includes/Diagnosis/CauseLabels.php:51
+#, php-format
+msgid "Item #%d is not a Media Library item."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:53
+msgid "The file is empty (0 bytes)."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:55
+msgid "The file does not start like a PDF document, so it is probably damaged or not a PDF."
+msgstr ""
+
+#. translators: %s: Host name.
+#: includes/Diagnosis/CauseLabels.php:58
+#, php-format
+msgid "The address uses another domain (%s) for a file that exists in your uploads folder."
+msgstr ""
+
+#. translators: %s: Host name.
+#: includes/Diagnosis/CauseLabels.php:61
+#, php-format
+msgid "The address uses a previous domain of this site (%s)."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:63
+msgid "The server hosting the file did not answer in time. The problem may be temporary."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:65
+msgid "The host name of the file could not be found right now."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:67
+msgid "A secure (HTTPS) connection to the file’s server could not be established."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:69
+msgid "The server hosting the file could not be reached."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:71
+msgid "The address redirects too many times, so the file could not be reached."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:73
+msgid "The address returns a web page instead of the media file, so the file could not be confirmed."
+msgstr ""
+
+#. translators: %s: Host name.
+#: includes/Diagnosis/CauseLabels.php:76
+#, php-format
+msgid "The file currently loads from %s, a website outside your site."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:78
+msgid "The file could not be requested."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/Diagnosis/CauseLabels.php:86
+#, php-format
+msgid "The server answered HTTP %d: the file is not there anymore."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/Diagnosis/CauseLabels.php:91
+#, php-format
+msgid "The server answered HTTP %d (access denied), so the file could not be verified. Visitors may or may not be able to see it."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:95
+msgid "The server answered HTTP 429 (too many requests), so the file could not be verified right now."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/Diagnosis/CauseLabels.php:100
+#, php-format
+msgid "The server answered HTTP %d (server error), so the file could not be verified. The problem may be temporary."
+msgstr ""
+
+#. translators: %d: HTTP status code.
+#: includes/Diagnosis/CauseLabels.php:104
+#, php-format
+msgid "The server answered HTTP %d, so the file could not be verified."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:118
+msgid "Upload the file again or restore it from a backup, or replace the media where it is used."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:119
+msgid "Update the content to point to an existing file, or put the file back at this address."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:120
+msgid "Regenerate the image sizes for this image, or use the original image where it is shown."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:121
+msgid "Regenerate thumbnails for this image so WordPress can serve every registered size."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:122
+msgid "Replace the link with a working copy of the file, ideally uploaded to your Media Library."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:123
+msgid "Consider uploading a copy to your Media Library and linking to it, so the file does not depend on another website."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:124
+msgid "Open the file in a browser. If it does not load, replace the link; if it does, the host may be blocking automated checks. It is checked again on every scan."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:125
+msgid "Update the content so the address uses your current domain."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:126
+msgid "Choose a new featured image for the affected content."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:127
+msgid "Restore the Media Library item, or choose a replacement in the affected content."
+msgstr ""
+
+#: includes/Diagnosis/CauseLabels.php:128
+msgid "Upload a working copy of the document and update the link."
+msgstr ""
+
+#: includes/Diagnosis/IssuePresenter.php:47
+msgid "Open"
+msgstr ""
+
+#: includes/Diagnosis/IssuePresenter.php:48
+msgid "Ignored"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:51
+msgid "Missing local file"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:54
+msgid "The attachment exists in your database, but the physical file is missing from the server."
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:57
+msgid "Broken local URL"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:60
+msgid "The content links to a file on this site that does not exist at that address."
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:63
+msgid "Missing thumbnail"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:66
+msgid "The original image exists, but a thumbnail WordPress expects is missing."
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:69
+msgid "Dead external file"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:72
+msgid "The file is hosted on another website and can no longer be loaded from there."
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:75
+msgid "At-risk external file"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:78
+msgid "The file works today, but it is hosted on another website you do not control, so it can stop working at any time."
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:81
+msgid "Could not verify external file"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:84
+msgid "The website hosting this file did not let us confirm that it works. It may load for visitors, or it may be temporarily or permanently unavailable."
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:87
+msgid "Old domain reference"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:90
+msgid "The content still points to a previous domain, such as a staging or pre-migration address."
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:93
+msgid "Missing featured image"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:96
+msgid "The content is set to use a featured image that no longer exists."
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:99
+msgid "Attachment missing"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:102
+msgid "The content references a Media Library item that has been deleted."
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:105
+msgid "Broken document"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:108
+msgid "A linked PDF or downloadable document cannot be found."
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:111
+msgid "Broken audio/video"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:114
+msgid "An audio or video file used in your content cannot be found."
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:117
+msgid "Invalid media path"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:120
+msgid "The stored file path is malformed or points outside your uploads folder."
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:123
+msgid "Missing generated size"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:126
+msgid "An image size registered by your theme or plugins was never generated for this image."
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:150
+msgid "Missing Files"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:152
+msgid "Thumbnails"
+msgstr ""
+
+#: includes/Diagnosis/IssueTypes.php:153
+msgid "At Risk"
+msgstr ""
+
+#: includes/Diagnosis/Severity.php:31
+#: includes/Health/HealthRating.php:52
+msgid "Critical"
+msgstr ""
+
+#: includes/Diagnosis/Severity.php:36
+msgid "Warning"
+msgstr ""
+
+#: includes/Diagnosis/Severity.php:41
+msgid "Notice"
+msgstr ""
+
+#: includes/Health/HealthRating.php:37
+msgid "Excellent"
+msgstr ""
+
+#: includes/Health/HealthRating.php:42
+msgid "Good"
+msgstr ""
+
+#: includes/Health/HealthRating.php:47
+msgid "Needs Attention"
+msgstr ""
+
+#. translators: 1, 2, 3: Page builder name, e.g. Elementor.
+#: includes/Integrations/BuilderSources.php:142
+#, php-format
+msgid "This image sits in a copy of the page that %1$s regenerates from its own storage, so changing it here would hide the problem without fixing the image — it would still be missing on the front end. If Media File Fixer can read where %2$s really keeps this image, scanning again will offer that location instead. Otherwise, replace the image in the %3$s editor, or repair the file itself."
+msgstr ""
+
+#. translators: 1: Number of locations, 2: Page builder name.
+#: includes/Integrations/BuilderSources.php:159
+#, php-format
+msgid "%1$s location is a copy of a page %2$s builds and is left alone — the issue stays open for it."
+msgid_plural "%1$s locations are copies of pages %2$s builds and are left alone — the issue stays open for them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Integrations/Elementor/ElementorDocument.php:294
+msgid "This Elementor image could not be identified, so nothing was changed."
+msgstr ""
+
+#: includes/Integrations/Elementor/ElementorDocument.php:304
+msgid "This Elementor image is no longer in the page where it was found. Scan again and try once more."
+msgstr ""
+
+#: includes/Integrations/Elementor/ElementorDocument.php:305
+msgid "The page holds more than one Elementor widget with the same identifier, so this image cannot be changed safely. Re-save the page in Elementor and scan again."
+msgstr ""
+
+#: includes/Integrations/Elementor/ElementorDocument.php:364
+msgid "The Elementor page could not be changed."
+msgstr ""
+
+#: includes/Integrations/Elementor/ElementorDocument.php:380
+msgid "The Elementor page did not keep the change, so nothing was repaired."
+msgstr ""
+
+#: includes/Integrations/Elementor/ElementorIntegration.php:45
+#: includes/Usage/UsageLabels.php:31
+msgid "Elementor"
+msgstr ""
+
+#: includes/Integrations/Elementor/Providers/ImageWidgetProvider.php:86
+msgid "Scanning Elementor pages"
+msgstr ""
+
+#: includes/Integrations/WordPressCore/Providers/FeaturedImageProvider.php:56
+msgid "Scanning featured images"
+msgstr ""
+
+#: includes/Integrations/WordPressCore/Providers/MediaLibraryProvider.php:61
+msgid "Scanning Media Library"
+msgstr ""
+
+#: includes/Integrations/WordPressCore/Providers/PostContentProvider.php:91
+msgid "Scanning content"
+msgstr ""
+
+#: includes/Integrations/WordPressCore/WordPressCoreIntegration.php:39
+msgid "WordPress Core"
+msgstr ""
+
+#: includes/Media/MediaTypes.php:31
+#: includes/Usage/UsageLabels.php:127
+msgid "Image"
+msgstr ""
+
+#: includes/Media/MediaTypes.php:35
+msgid "Document"
+msgstr ""
+
+#: includes/Media/MediaTypes.php:39
+#: includes/Usage/UsageLabels.php:132
+msgid "Video"
+msgstr ""
+
+#: includes/Media/MediaTypes.php:43
+#: includes/Usage/UsageLabels.php:133
+msgid "Audio"
+msgstr ""
+
+#: includes/Privacy/PrivacyPolicy.php:52
+msgid "What this plugin stores"
+msgstr ""
+
+#: includes/Privacy/PrivacyPolicy.php:53
+msgid "Media File Fixer records where media files are used on this website, whether those files are reachable, what is wrong with them, and every repair made with the plugin. This information describes your own website and its files. It contains no information about visitors: no names, email addresses, IP addresses, cookies or behaviour."
+msgstr ""
+
+#: includes/Privacy/PrivacyPolicy.php:56
+msgid "Who is recorded"
+msgstr ""
+
+#: includes/Privacy/PrivacyPolicy.php:57
+msgid "When a logged-in administrator repairs a file, undoes a repair or ignores an issue, the plugin records which user account did it, so the repair history can show who changed what and a repair can be undone safely. No other account information is stored."
+msgstr ""
+
+#: includes/Privacy/PrivacyPolicy.php:60
+msgid "What leaves this website"
+msgstr ""
+
+#: includes/Privacy/PrivacyPolicy.php:61
+msgid "Media File Fixer sends nothing to its developers. By default it contacts no other website. If an administrator turns on “Check external media URLs”, the plugin asks the websites your own content already loads media from whether those files still exist, by sending a small request directly to each file’s address. Those servers see this server’s IP address, the address of the file and a user agent naming the plugin and its version. The requests contain no information about visitors, no cookies and no login details. Private and internal network addresses are never contacted. Turning the setting off stops these requests."
+msgstr ""
+
+#: includes/Privacy/PrivacyPolicy.php:64
+msgid "How long it is kept"
+msgstr ""
+
+#: includes/Privacy/PrivacyPolicy.php:65
+msgid "Scan results, issues and repair history are kept until you remove them. Deactivating the plugin keeps everything. Deleting the plugin removes its data only if “Delete Data on Uninstall” was switched on in its settings first; your media files are never deleted."
+msgstr ""
+
+#: includes/Repair/Actions/FixUrl.php:48
+msgid "Correct the Address"
+msgstr ""
+
+#: includes/Repair/Actions/FixUrl.php:49
+msgid "Enter the address this should point at. It must be a file on this site that really exists."
+msgstr ""
+
+#: includes/Repair/Actions/FixUrl.php:50
+msgid "New address"
+msgstr ""
+
+#: includes/Repair/Actions/FixUrl.php:82
+msgid "Enter the address this should point at."
+msgstr ""
+
+#: includes/Repair/Actions/FixUrl.php:88
+msgid "That is not an address WordPress can use for a media file."
+msgstr ""
+
+#: includes/Repair/Actions/FixUrl.php:92
+msgid "Only addresses on this site can be checked, so only those can be used here."
+msgstr ""
+
+#: includes/Repair/Actions/FixUrl.php:98
+msgid "There is no file at that address, so it would still be broken."
+msgstr ""
+
+#. translators: %s: Corrected address.
+#: includes/Repair/Actions/FixUrl.php:118
+#, php-format
+msgid "Check that %s exists on this site — it does."
+msgstr ""
+
+#. translators: %s: Number of usage locations that will be changed.
+#: includes/Repair/Actions/ReferenceRepair.php:339
+#, php-format
+msgid "Change %s place that uses this file:"
+msgid_plural "Change all %s places that use this file:"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: Content title and location, 2: Value stored today, 3: Value after the repair.
+#: includes/Repair/Actions/ReferenceRepair.php:346
+#, php-format
+msgid "%1$s — from %2$s to %3$s."
+msgstr ""
+
+#. translators: 1: Content title and location, 2: Value stored today, 3: Value after the repair.
+#: includes/Repair/Actions/ReferenceRepair.php:356
+#, php-format
+msgid "Change this one place — %1$s — from %2$s to %3$s."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:364
+msgid "Tell each of those images it is the new file, and clear the sizes WordPress worked out for the old one so it works them out again. A size list left pointing at the old file would still load a missing image."
+msgstr ""
+
+#. translators: %s: Number of Elementor Image widgets.
+#: includes/Repair/Actions/ReferenceRepair.php:370
+#, php-format
+msgid "Change the image in %s Elementor Image widget, where Elementor itself keeps it — both the file and which Media Library item it is. Everything else about the widget stays as it is."
+msgid_plural "Change the image in %s Elementor Image widgets, where Elementor itself keeps it — both the file and which Media Library item it is. Everything else about those widgets stays as it is."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:378
+msgid "Have Elementor rebuild what it derives from the page: its plain-text copy of the content and its generated stylesheet."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:382
+msgid "Read the page back, find the images again the way a scan does, and check that Elementor now renders the new file and no longer mentions the old one — then check the file and the issue again."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:383
+msgid "Check that the content really holds the new value and no longer mentions the old file, then check the file and the issue again."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:399
+msgid "Only the places listed above change, and only the images they belong to. Nothing else on those pages is touched."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:400
+msgid "Only this one place changes, and only the image it belongs to. Other places that use the same file are left alone."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:402
+msgid "On those images, only the file, which file they say they are, and the sizes and dimensions WordPress derives from it change. WordPress writes the sizes and dimensions again itself."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:403
+msgid "The rest of the content stays exactly as it is, character for character."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:404
+msgid "No file is deleted, moved or overwritten."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:406
+msgid "Every page is saved first. If any one of them cannot be changed, they are all put back and nothing is repaired."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:407
+msgid "The content is saved first, so it can be put back if anything goes wrong."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:411
+msgid "The Elementor page is changed where Elementor stores it, widget by widget — never by searching and replacing text in its data. Every other widget, and every other setting of the widgets that do change, is left exactly as it is."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:1026
+#: includes/Repair/Actions/ReferenceRepair.php:1658
+msgid "This file is not used in any scanned content, so there is no location to change."
+msgstr ""
+
+#. translators: %s: Largest number of locations one repair will change.
+#: includes/Repair/Actions/ReferenceRepair.php:1034
+#, php-format
+msgid "This file is used in more places than one repair can change safely (the limit is %s). Repair the locations a few at a time instead."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:1090
+msgid "This file is not used in any content this plugin can repair."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:1264
+msgid "The content this file is used in no longer exists."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:1330
+msgid "This Elementor image already points at that file."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:1561
+msgid "The featured image could not be changed."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:1592
+msgid "Saving the content changed more than this repair intended, so it was put back exactly as it was."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:1668
+msgid "That location is not one of the places this file is used."
+msgstr ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:1672
+msgid "This file is used in more than one place. Choose which one to change."
+msgstr ""
+
+#. translators: %s: Number of usage locations that were repaired.
+#: includes/Repair/Actions/ReferenceRepair.php:1814
+#, php-format
+msgid "%s location now points at the new file."
+msgid_plural "All %s locations now point at the new file."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Repair/Actions/ReferenceRepair.php:1819
+msgid "The selected location now points at the new file."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:119
+msgid "Regenerate Missing Sizes"
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:120
+msgid "Create the image sizes WordPress expects from the image you already have. Your posts and pages are not touched."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:138
+msgid "This issue is not about a generated image size."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:142
+msgid "This file is not linked to an item in your Media Library, so WordPress has no original to generate sizes from."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:146
+msgid "Image sizes can only be generated for images in your Media Library."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:152
+msgid "The original image is missing from the server, so there is nothing to generate the sizes from. Upload the file again first."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:158
+msgid "The original file could not be read as an image, so WordPress cannot generate sizes from it."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:164
+msgid "Every image size WordPress knows about already exists. Recheck the issue to update it."
+msgstr ""
+
+#. translators: 1: Image size name, 2: Width in pixels, 3: Height in pixels.
+#: includes/Repair/Actions/RegenerateSizes.php:171
+#, php-format
+msgid "%1$s (%2$s × %3$s)"
+msgstr ""
+
+#. translators: %s: File name of the original image.
+#: includes/Repair/Actions/RegenerateSizes.php:176
+#, php-format
+msgid "Read the original image %s."
+msgstr ""
+
+#. translators: 1: Number of sizes, 2: List of sizes.
+#: includes/Repair/Actions/RegenerateSizes.php:178
+#, php-format
+msgid "Create %1$s missing image size: %2$s."
+msgid_plural "Create %1$s missing image sizes: %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:179
+msgid "Record the new sizes in the attachment so WordPress and your content use them."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:180
+msgid "Check that each new file exists, then recheck the issue."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:184
+msgid "The original image is only read, never changed or replaced."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:185
+msgid "No existing file is overwritten — only missing sizes are created."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:186
+msgid "Your posts, pages and links are not edited."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:187
+msgid "The attachment details are saved first, so they can be restored if anything goes wrong."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:245
+msgid "The original image is no longer on the server, so no size could be generated."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:306
+msgid "No image size could be generated. Nothing on your site was changed."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:323
+msgid "Some image sizes were written but could not be read back as images afterwards."
+msgstr ""
+
+#. translators: %s: Number of image sizes.
+#: includes/Repair/Actions/RegenerateSizes.php:337
+#, php-format
+msgid "%s image size was generated."
+msgid_plural "%s image sizes were generated."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: Number of generated sizes, 2: Number of sizes that failed.
+#: includes/Repair/Actions/RegenerateSizes.php:339
+#, php-format
+msgid "%1$s of %2$s image sizes were generated."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:408
+msgid "The size would overwrite the original image."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:412
+msgid "The file already exists."
+msgstr ""
+
+#: includes/Repair/Actions/RegenerateSizes.php:436
+msgid "The generated file could not be found afterwards."
+msgstr ""
+
+#: includes/Repair/Actions/ReplaceWithLibraryFile.php:46
+msgid "Use Another File"
+msgstr ""
+
+#: includes/Repair/Actions/ReplaceWithLibraryFile.php:47
+msgid "Choose a file from your Media Library, or upload a new one, and use it where this file is used now."
+msgstr ""
+
+#: includes/Repair/Actions/ReplaceWithLibraryFile.php:65
+msgid "Choose the file that should be used here."
+msgstr ""
+
+#: includes/Repair/Actions/ReplaceWithLibraryFile.php:69
+msgid "That Media Library item could not be found."
+msgstr ""
+
+#: includes/Repair/Actions/ReplaceWithLibraryFile.php:73
+msgid "That is the file with the problem. Choose a different one."
+msgstr ""
+
+#: includes/Repair/Actions/ReplaceWithLibraryFile.php:79
+msgid "That file is in your Media Library but missing from the server, so it cannot be used as a replacement."
+msgstr ""
+
+#: includes/Repair/Actions/ReplaceWithLibraryFile.php:85
+msgid "That file has no address WordPress can use."
+msgstr ""
+
+#. translators: %s: File name of the replacement.
+#: includes/Repair/Actions/ReplaceWithLibraryFile.php:103
+#, php-format
+msgid "Use %s from your Media Library."
+msgstr ""
+
+#. translators: %s: File name.
+#: includes/Repair/Candidates/CandidateMatcher.php:320
+#, php-format
+msgid "Same file name (%s), in another folder"
+msgstr ""
+
+#. translators: %s: File name.
+#: includes/Repair/Candidates/CandidateMatcher.php:322
+#, php-format
+msgid "Same file name (%s)"
+msgstr ""
+
+#. translators: %s: File name.
+#: includes/Repair/Candidates/CandidateMatcher.php:333
+#, php-format
+msgid "Same original file name (%s)"
+msgstr ""
+
+#. translators: %s: File name of the missing generated size.
+#: includes/Repair/Candidates/CandidateMatcher.php:338
+#, php-format
+msgid "Its generated sizes include %s"
+msgstr ""
+
+#. translators: %s: Name of the file without size suffix or extension.
+#: includes/Repair/Candidates/CandidateMatcher.php:345
+#, php-format
+msgid "Same name (%s)"
+msgstr ""
+
+#. translators: %s: Copy number WordPress added, e.g. "-2".
+#: includes/Repair/Candidates/CandidateMatcher.php:352
+#, php-format
+msgid "Same name with a copy number added (%s)"
+msgstr ""
+
+#. translators: %s: File name of the candidate.
+#: includes/Repair/Candidates/CandidateMatcher.php:357
+#, php-format
+msgid "Similar file name (%s)"
+msgstr ""
+
+#: includes/Repair/Candidates/CandidateMatcher.php:361
+msgid "Its title matches the missing file's name"
+msgstr ""
+
+#. translators: 1: Width in pixels. 2: Height in pixels.
+#: includes/Repair/Candidates/CandidateMatcher.php:366
+#, php-format
+msgid "Same image dimensions (%1$d × %2$d)"
+msgstr ""
+
+#: includes/Repair/Candidates/CandidateMatcher.php:368
+msgid "Same proportions as the missing image"
+msgstr ""
+
+#. translators: %s: Uploads folder, e.g. 2024/05.
+#: includes/Repair/Candidates/CandidateMatcher.php:373
+#, php-format
+msgid "Uploaded in the same month (%s)"
+msgstr ""
+
+#. translators: %s: Kind of media, e.g. "Image".
+#: includes/Repair/Candidates/CandidateMatcher.php:508
+#, php-format
+msgid "Same kind of file (%s)"
+msgstr ""
+
+#: includes/Repair/Candidates/Confidence.php:48
+msgid "Strong match"
+msgstr ""
+
+#: includes/Repair/Candidates/Confidence.php:49
+msgid "Possible match"
+msgstr ""
+
+#: includes/Repair/ContentRewriter.php:68
+msgid "This location already holds that value."
+msgstr ""
+
+#: includes/Repair/ContentRewriter.php:80
+#: includes/Repair/ContentRewriter.php:222
+msgid "This location could not be found in the content any more. Scan again and try once more."
+msgstr ""
+
+#: includes/Repair/ContentRewriter.php:180
+msgid "The change could not be made to exactly one place, so nothing was changed."
+msgstr ""
+
+#: includes/Repair/ContentRewriter.php:192
+msgid "The change could not be placed exactly, so nothing was changed."
+msgstr ""
+
+#: includes/Repair/RepairAction.php:69
+msgid "Regenerate missing image sizes"
+msgstr ""
+
+#: includes/Repair/RepairAction.php:70
+msgid "Use another file here"
+msgstr ""
+
+#: includes/Repair/RepairAction.php:71
+msgid "Correct the address"
+msgstr ""
+
+#: includes/Repair/RepairAction.php:72
+msgid "Undo a repair"
+msgstr ""
+
+#: includes/Repair/RepairAction.php:73
+msgid "Bulk repair"
+msgstr ""
+
+#: includes/Repair/RepairPresenter.php:35
+#: includes/Repair/RepairService.php:210
+msgid "Media File Fixer cannot repair this issue automatically yet."
+msgstr ""
+
+#. translators: %s: Number of places the file is used.
+#: includes/Repair/RepairPresenter.php:107
+#, php-format
+msgid "This file is used in %s location."
+msgid_plural "This file is used in %s locations."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Number of places the file is used.
+#: includes/Repair/RepairPresenter.php:112
+#, php-format
+msgid "Repair all %s location"
+msgid_plural "Repair all %s locations"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Repair/RepairPresenter.php:115
+msgid "Repair one location only"
+msgstr ""
+
+#: includes/Repair/RepairPresenter.php:145
+msgid "Not started"
+msgstr ""
+
+#: includes/Repair/RepairPresenter.php:146
+msgid "Running"
+msgstr ""
+
+#: includes/Repair/RepairPresenter.php:155
+msgid "Checked: problem gone"
+msgstr ""
+
+#: includes/Repair/RepairPresenter.php:156
+msgid "Checked: problem still there"
+msgstr ""
+
+#: includes/Repair/RepairService.php:200
+msgid "The file this issue belongs to could not be found."
+msgstr ""
+
+#: includes/Repair/RepairService.php:204
+msgid "This issue is already resolved."
+msgstr ""
+
+#: includes/Repair/RepairService.php:214
+msgid "A repair of this file is already running."
+msgstr ""
+
+#: includes/Repair/RepairService.php:258
+msgid "The repair stopped because of an unexpected problem. Nothing was marked as fixed."
+msgstr ""
+
+#: includes/Repair/RepairService.php:307
+msgid "The result could not be confirmed, so the repair was undone and the issue is still open."
+msgstr ""
+
+#: includes/Repair/RepairService.php:442
+msgid "The issue stays open: this file still has the problem somewhere else."
+msgstr ""
+
+#: includes/Repair/RepairService.php:449
+msgid "Nothing uses this file any more, but the Media Library still holds it, so the issue stays open until the file itself is sorted out."
+msgstr ""
+
+#: includes/Repair/RepairService.php:456
+msgid "Nothing uses this file any more. It is still named in content this repair does not change — a copy of a page rebuilt by a page builder, for instance — so the issue stays open until the next scan settles it."
+msgstr ""
+
+#. translators: %d: Number of usage locations this repair changed.
+#: includes/Repair/RepairService.php:462
+#, php-format
+msgid "%d location repaired."
+msgid_plural "%d locations repaired."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of usage locations that still point at the broken file.
+#: includes/Repair/RepairService.php:467
+#, php-format
+msgid "%d location still needs attention."
+msgid_plural "%d locations still need attention."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Repair/RepairService.php:520
+msgid "The current state of this file could not be saved, so the repair was not started."
+msgstr ""
+
+#: includes/Repair/ReplacementRules.php:37
+msgid "WordPress does not allow that kind of file, so it cannot be used as a replacement."
+msgstr ""
+
+#: includes/Repair/ReplacementRules.php:43
+msgid "That file type is not a media file Media File Fixer can work with."
+msgstr ""
+
+#. translators: 1: Kind of the replacement (image, document…), 2: Kind of the original.
+#: includes/Repair/ReplacementRules.php:51
+#, php-format
+msgid "A %1$s cannot replace a %2$s. Choose a file of the same kind."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:136
+msgid "This repair has already been undone."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:140
+msgid "Only a repair that finished and changed something can be undone."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:146
+msgid "No earlier version was stored for this repair, so it cannot be undone."
+msgstr ""
+
+#. translators: %s: Human description of the place that will be put back.
+#: includes/Repair/RollbackService.php:160
+#, php-format
+msgid "Put back what was there before in %s."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:165
+msgid "Check the file again afterwards. The issue this repair fixed will come back if the problem returns."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:171
+msgid "Only what this repair changed is put back; nothing else in the content is touched."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:172
+msgid "If the content changed after the repair, nothing is undone at all."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:173
+msgid "No file is deleted from your Media Library."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:174
+msgid "The repair stays in your history, marked as undone, and undoing it is recorded too."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:208
+msgid "A repair of this file is running right now. Wait for it to finish first."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:238
+msgid "The earlier version could not be put back, so nothing was changed on your site."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:246
+msgid "The earlier version could not be put back exactly, so this repair is still in place."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:283
+msgid "The earlier version is back in place."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:286
+msgid "The issue this repair fixed is open again."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:390
+msgid "This repair was made before Media File Fixer recorded what it wrote, so undoing it cannot be done safely."
+msgstr ""
+
+#: includes/Repair/RollbackService.php:399
+msgid "The content this repair changed no longer exists, so there is nothing to put back."
+msgstr ""
+
+#. translators: %s: Human description of the changed place.
+#: includes/Repair/RollbackService.php:408
+#, php-format
+msgid "%s changed after this repair. Undoing it now would throw those newer edits away, so it is not offered."
+msgstr ""
+
+#. translators: %s: Content title.
+#: includes/Repair/RollbackService.php:435
+#, php-format
+msgid "the content of “%s”"
+msgstr ""
+
+#. translators: %s: Content title.
+#: includes/Repair/RollbackService.php:440
+#, php-format
+msgid "the featured image of “%s”"
+msgstr ""
+
+#. translators: 1: Field name, 2: Content title.
+#: includes/Repair/RollbackService.php:444
+#, php-format
+msgid "%1$s of “%2$s”"
+msgstr ""
+
+#: includes/Rest/Controller.php:57
+msgid "Sorry, you are not allowed to manage Media File Fixer."
+msgstr ""
+
+#: includes/Rest/IssuesController.php:234
+#: assets/js/issues.js:207
+msgid "The repair could not be prepared."
+msgstr ""
+
+#: includes/Rest/IssuesController.php:279
+msgid "The repair could not be recorded, so it was not started."
+msgstr ""
+
+#: includes/Rest/IssuesController.php:332
+#: includes/Rest/IssuesController.php:352
+msgid "This issue could not be found."
+msgstr ""
+
+#: includes/Rest/IssuesController.php:423
+msgid "This issue has already changed. Reload the page to see its current state."
+msgstr ""
+
+#: includes/Rest/IssuesController.php:431
+#: includes/Rest/IssuesController.php:445
+#: assets/js/issues.js:593
+msgid "The issue could not be updated."
+msgstr ""
+
+#: includes/Rest/RepairsController.php:133
+#: assets/js/repairs.js:50
+msgid "Undoing this repair could not be prepared."
+msgstr ""
+
+#: includes/Rest/RepairsController.php:172
+msgid "Undoing this repair could not be recorded, so nothing was changed."
+msgstr ""
+
+#: includes/Rest/ScansController.php:298
+msgid "The scan is finalizing its results and will finish in a moment. It can no longer be paused or cancelled."
+msgstr ""
+
+#: includes/Rest/ScansController.php:355
+msgid "Scan not found."
+msgstr ""
+
+#: includes/Rest/ScansController.php:377
+msgid "A media scan is already running."
+msgstr ""
+
+#: includes/Rest/ScansController.php:384
+msgid "That action is not available for this scan right now."
+msgstr ""
+
+#: includes/Rest/ScansController.php:388
+msgid "The scan could not be updated because of a database problem. Please try again."
+msgstr ""
+
+#: includes/Scanner/ScanPresenter.php:120
+msgid "Checking media files"
+msgstr ""
+
+#: includes/Scanner/ScanPresenter.php:138
+#: includes/Scanner/ScanPresenter.php:295
+msgid "Finalizing references"
+msgstr ""
+
+#: includes/Scanner/ScanPresenter.php:233
+msgid "Content is larger than the scan size limit."
+msgstr ""
+
+#: includes/Scanner/ScanPresenter.php:234
+msgid "The result could not be saved."
+msgstr ""
+
+#: includes/Scanner/ScanPresenter.php:247
+msgid "The content could not be read."
+msgstr ""
+
+#: includes/Scanner/ScanPresenter.php:287
+msgid "Preparing scan"
+msgstr ""
+
+#: includes/Scanner/ScanPresenter.php:291
+#: includes/Scanner/ScanStatus.php:97
+msgid "Complete"
+msgstr ""
+
+#: includes/Scanner/ScanStatus.php:93
+msgid "Preparing"
+msgstr ""
+
+#: includes/Scanner/ScanStatus.php:94
+msgid "Scanning"
+msgstr ""
+
+#: includes/Scanner/ScanStatus.php:95
+msgid "Paused"
+msgstr ""
+
+#: includes/Scanner/ScanStatus.php:96
+msgid "Finalizing"
+msgstr ""
+
+#: includes/Usage/UsageLabels.php:28
+msgid "Post content"
+msgstr ""
+
+#: includes/Usage/UsageLabels.php:29
+msgid "Featured image"
+msgstr ""
+
+#: includes/Usage/UsageLabels.php:30
+msgid "Media Library record"
+msgstr ""
+
+#: includes/Usage/UsageLabels.php:78
+msgid "Image widget"
+msgstr ""
+
+#. translators: %s: Block name, e.g. "Image".
+#: includes/Usage/UsageLabels.php:90
+#, php-format
+msgid "%s block"
+msgstr ""
+
+#. translators: 1: HTML tag name, 2: Position of the tag in the content.
+#: includes/Usage/UsageLabels.php:97
+#, php-format
+msgctxt "HTML tag and its position in the content"
+msgid "%1$s #%2$s"
+msgstr ""
+
+#: includes/Usage/UsageLabels.php:128
+msgid "Gallery"
+msgstr ""
+
+#: includes/Usage/UsageLabels.php:129
+msgid "Cover"
+msgstr ""
+
+#: includes/Usage/UsageLabels.php:130
+msgid "Media & Text"
+msgstr ""
+
+#: includes/Usage/UsageLabels.php:134
+msgid "Custom HTML"
+msgstr ""
+
+#: includes/Usage/UsageLabels.php:135
+msgid "Paragraph"
+msgstr ""
+
+#. translators: %s: Position of the entry inside the srcset attribute.
+#: includes/Usage/UsageLabels.php:157
+#, php-format
+msgid "srcset entry %s"
+msgstr ""
+
+#: includes/Usage/UsageLabels.php:161
+msgid "inline style"
+msgstr ""
+
+#: includes/Usage/UsageLabels.php:162
+msgid "media link"
+msgstr ""
+
+#: includes/Usage/UsageLabels.php:163
+msgid "media ID"
+msgstr ""
+
+#: includes/Usage/UsageLabels.php:164
+msgid "block ID"
+msgstr ""
+
+#: includes/Usage/UsageLabels.php:165
+msgid "gallery IDs"
+msgstr ""
+
+#. translators: 1: Object type (post, term, user…), 2: Object ID.
+#: includes/Usage/UsageLocations.php:188
+#, php-format
+msgctxt "content type and the ID of an item with no title"
+msgid "%1$s #%2$s"
+msgstr ""
+
+#: includes/Usage/UsageLocations.php:229
+msgid "(no title)"
+msgstr ""
+
+#. translators: 1: Required PHP version, 2: Required WordPress version, 3: Current PHP version, 4: Current WordPress version.
+#: media-file-fixer.php:47
+#, php-format
+msgid "Media File Fixer requires PHP %1$s+ and WordPress %2$s+. This site runs PHP %3$s and WordPress %4$s, so the plugin has not been loaded."
+msgstr ""
+
+#: templates/admin/partials/appbar.php:30
+msgid "Media File Fixer sections"
+msgstr ""
+
+#: templates/admin/partials/appbar.php:47
+msgid "Soon"
+msgstr ""
+
+#: templates/admin/partials/appbar.php:58
+msgid "Help"
+msgstr ""
+
+#: templates/admin/partials/appbar.php:59
+#: templates/admin/partials/appbar.php:65
+#: templates/admin/screens/settings.php:90
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: templates/admin/screens/dashboard.php:119
+msgid "Latest scan"
+msgstr ""
+
+#: templates/admin/screens/dashboard.php:129
+msgid "Results are incomplete."
+msgstr ""
+
+#: templates/admin/screens/dashboard.php:226
+msgid "Quick Actions"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:50
+msgid "File URL"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:55
+msgid "Copy file URL"
+msgstr ""
+
+#. translators: %s: File name.
+#: templates/admin/screens/issue-detail.php:63
+#: templates/admin/screens/issues.php:174
+msgid "Recheck"
+msgstr ""
+
+#. translators: %s: File name.
+#: templates/admin/screens/issue-detail.php:67
+#: templates/admin/screens/issues.php:176
+msgid "Ignore"
+msgstr ""
+
+#. translators: %s: File name.
+#: templates/admin/screens/issue-detail.php:71
+#: templates/admin/screens/issues.php:178
+msgid "Restore"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:74
+msgid "Rechecking looks at the file again. It never changes your content or files."
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:94
+msgid "Total Locations"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:101
+msgid "File Type"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:108
+#: templates/admin/screens/issues.php:137
+#: templates/admin/screens/issues.php:164
+msgid "Detected"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:117
+msgid "Root Cause"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:128
+msgid "Suggested Fix"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:320
+msgid "What this repair does"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:323
+#: templates/admin/screens/repair-detail.php:121
+msgid "What it never touches"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:340
+#: templates/admin/screens/repairs.php:73
+msgid "Repair history"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:373
+msgid "See the full repair history, including how to undo a repair"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:379
+msgid "Issue details"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:381
+msgid "File Details"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:390
+msgid "This list was loaded before the repair. Reload the page to see the locations that use this file now."
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:401
+#: templates/admin/screens/issue-detail.php:410
+msgid "Used in"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:402
+#: templates/admin/screens/issue-detail.php:419
+msgid "Content type"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:404
+#: templates/admin/screens/issues.php:138
+#: templates/admin/screens/repairs.php:86
+#: templates/admin/screens/repairs.php:103
+msgid "Actions"
+msgstr ""
+
+#. translators: %s: Content title.
+#: templates/admin/screens/issue-detail.php:442
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#. translators: %s: Content title.
+#: templates/admin/screens/issue-detail.php:453
+#, php-format
+msgid "View %s (opens in a new tab)"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:466
+msgid "Usage locations pages"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:468
+#: templates/admin/screens/issues.php:207
+#: templates/admin/screens/repairs.php:115
+msgid "Previous"
+msgstr ""
+
+#: templates/admin/screens/issue-detail.php:472
+#: templates/admin/screens/issues.php:211
+#: templates/admin/screens/repairs.php:119
+msgid "Next"
+msgstr ""
+
+#: templates/admin/screens/issues.php:25
+msgid "Issue groups"
+msgstr ""
+
+#: templates/admin/screens/issues.php:47
+msgid "Search issues"
+msgstr ""
+
+#: templates/admin/screens/issues.php:49
+msgid "Search by file name or URL…"
+msgstr ""
+
+#: templates/admin/screens/issues.php:53
+msgid "Filter by status"
+msgstr ""
+
+#: templates/admin/screens/issues.php:62
+msgid "Filter by issue type"
+msgstr ""
+
+#: templates/admin/screens/issues.php:64
+msgid "All issue types"
+msgstr ""
+
+#: templates/admin/screens/issues.php:72
+msgid "Filter by severity"
+msgstr ""
+
+#: templates/admin/screens/issues.php:74
+msgid "Any severity"
+msgstr ""
+
+#: templates/admin/screens/issues.php:82
+msgid "Filter by where the file is hosted"
+msgstr ""
+
+#: templates/admin/screens/issues.php:84
+msgid "Local and external"
+msgstr ""
+
+#: templates/admin/screens/issues.php:92
+msgid "Sort issues"
+msgstr ""
+
+#: templates/admin/screens/issues.php:100
+#: templates/admin/screens/repairs.php:57
+msgid "Filter"
+msgstr ""
+
+#: templates/admin/screens/issues.php:133
+#: templates/admin/screens/issues.php:150
+#: templates/admin/screens/repair-detail.php:52
+msgid "Issue"
+msgstr ""
+
+#: templates/admin/screens/issues.php:134
+#: templates/admin/screens/issues.php:154
+msgid "Status"
+msgstr ""
+
+#: templates/admin/screens/issues.php:135
+#: templates/admin/screens/issues.php:157
+msgid "Used In"
+msgstr ""
+
+#: templates/admin/screens/issues.php:136
+#: templates/admin/screens/issues.php:163
+msgid "Type"
+msgstr ""
+
+#: templates/admin/screens/issues.php:168
+#: templates/admin/screens/repairs.php:104
+msgid "Details"
+msgstr ""
+
+#. translators: %s: File name.
+#: templates/admin/screens/issues.php:174
+#, php-format
+msgid "Recheck %s"
+msgstr ""
+
+#. translators: %s: File name.
+#: templates/admin/screens/issues.php:176
+#, php-format
+msgid "Ignore the issue on %s"
+msgstr ""
+
+#. translators: %s: File name.
+#: templates/admin/screens/issues.php:178
+#, php-format
+msgid "Restore the issue on %s to open"
+msgstr ""
+
+#: templates/admin/screens/issues.php:205
+msgid "Issues pages"
+msgstr ""
+
+#: templates/admin/screens/repair-detail.php:57
+msgid "Issue outcome"
+msgstr ""
+
+#: templates/admin/screens/repair-detail.php:69
+msgid "This repair recorded no individual changes."
+msgstr ""
+
+#: templates/admin/screens/repair-detail.php:118
+msgid "What undoing this does"
+msgstr ""
+
+#: templates/admin/screens/repairs.php:28
+msgid "Search repairs by file"
+msgstr ""
+
+#: templates/admin/screens/repairs.php:35
+msgid "Search by file name…"
+msgstr ""
+
+#: templates/admin/screens/repairs.php:38
+msgid "Filter by result"
+msgstr ""
+
+#: templates/admin/screens/repairs.php:47
+msgid "Filter by repair"
+msgstr ""
+
+#: templates/admin/screens/repairs.php:49
+msgid "All repairs"
+msgstr ""
+
+#: templates/admin/screens/repairs.php:113
+msgid "Repair history pages"
+msgstr ""
+
+#: templates/admin/screens/scan.php:50
+msgid "Try again"
+msgstr ""
+
+#: templates/admin/screens/scan.php:55
+msgid "Scanning needs JavaScript. Please enable JavaScript to start or follow a scan."
+msgstr ""
+
+#: templates/admin/screens/scan.php:61
+msgid "Scan progress"
+msgstr ""
+
+#: templates/admin/screens/scan.php:85
+msgid "Another open tab or a background task is processing this scan."
+msgstr ""
+
+#: templates/admin/screens/scan.php:88
+msgid "Scan paused. Progress is saved; resume whenever you are ready."
+msgstr ""
+
+#. translators: %s: Total number of items planned for the scan.
+#: templates/admin/screens/scan.php:100
+#, php-format
+msgid "of %s"
+msgstr ""
+
+#: templates/admin/screens/scan.php:122
+msgid "Pause"
+msgstr ""
+
+#: templates/admin/screens/scan.php:126
+msgid "Resume"
+msgstr ""
+
+#: templates/admin/screens/scan.php:130
+msgid "Cancel Scan"
+msgstr ""
+
+#: templates/admin/screens/scan.php:135
+msgid "Scan stages"
+msgstr ""
+
+#: templates/admin/screens/scan.php:176
+msgid "Scan complete"
+msgstr ""
+
+#: templates/admin/screens/scan.php:177
+msgid "Scan cancelled"
+msgstr ""
+
+#: templates/admin/screens/scan.php:178
+msgid "Scan failed"
+msgstr ""
+
+#: templates/admin/screens/scan.php:180
+msgid "Media File Fixer found and checked the media used across the selected content."
+msgstr ""
+
+#: templates/admin/screens/scan.php:181
+msgid "The scan was stopped before it finished. Results so far are kept, but they are incomplete; media that was not checked keeps its previous status."
+msgstr ""
+
+#: templates/admin/screens/scan.php:182
+msgid "The scan stopped because of a problem. Media found so far is kept, but these results are incomplete. Start a new scan to try again."
+msgstr ""
+
+#: templates/admin/screens/scan.php:187
+msgid "Error:"
+msgstr ""
+
+#: templates/admin/screens/scan.php:209
+msgid "Duration"
+msgstr ""
+
+#: templates/admin/screens/scan.php:214
+msgid "Media health of the checked files"
+msgstr ""
+
+#: templates/admin/screens/scan.php:225
+msgid "External files were not checked, and no request was sent to the websites hosting them."
+msgstr ""
+
+#: templates/admin/screens/scan.php:226
+msgid "Turn on “Check external media URLs” in Settings to check them."
+msgstr ""
+
+#. translators: %s: Number of content items that could not be scanned.
+#: templates/admin/screens/scan.php:233
+#, php-format
+msgid "Items skipped: %s"
+msgstr ""
+
+#: templates/admin/screens/scan.php:245
+msgid "No problems were found in the media that was checked."
+msgstr ""
+
+#: templates/admin/screens/scan.php:251
+msgid "Review Issues"
+msgstr ""
+
+#: templates/admin/screens/scan.php:255
+msgid "View Dashboard"
+msgstr ""
+
+#: templates/admin/screens/scan.php:263
+msgid "Change what to scan"
+msgstr ""
+
+#: templates/admin/screens/scan.php:275
+msgid "Ready to check your media"
+msgstr ""
+
+#: templates/admin/screens/scan.php:276
+msgid "Start a new scan"
+msgstr ""
+
+#: templates/admin/screens/scan.php:278
+msgid "Media File Fixer looks through your content and Media Library, records every place media is used, and checks whether each file works. A scan never changes your content or files."
+msgstr ""
+
+#: templates/admin/screens/scan.php:283
+msgid "What to scan"
+msgstr ""
+
+#: templates/admin/screens/scan.php:302
+msgid "Start Scan"
+msgstr ""
+
+#: templates/admin/screens/settings.php:20
+msgid "Saving settings requires JavaScript."
+msgstr ""
+
+#: templates/admin/screens/settings.php:24
+msgid "Settings sections"
+msgstr ""
+
+#: templates/admin/screens/settings.php:56
+msgid "Pro"
+msgstr ""
+
+#: templates/admin/screens/settings.php:89
+msgid "Learn about Pro"
+msgstr ""
+
+#: assets/js/admin.js:130
+msgid "Copied to clipboard."
+msgstr ""
+
+#: assets/js/admin.js:135
+msgid "Copy failed. The text is selected so you can copy it manually."
+msgstr ""
+
+#: assets/js/issues.js:232
+msgid "Repairing…"
+msgstr ""
+
+#: assets/js/issues.js:251
+msgid "The repair could not be completed."
+msgstr ""
+
+#: assets/js/issues.js:444
+msgid "This repair cannot run yet."
+msgstr ""
+
+#: assets/js/issues.js:651
+msgid "Rechecked: this problem is gone. The issue is now resolved."
+msgstr ""
+
+#: assets/js/issues.js:655
+msgid "Not checked: no request was sent to the website hosting this file. Turn on “Check external media URLs” in Settings to check it."
+msgstr ""
+
+#: assets/js/issues.js:658
+msgid "Rechecked: the problem is still there."
+msgstr ""
+
+#: assets/js/issues.js:662
+msgid "Ignored. It stays out of the open list while the problem is there."
+msgstr ""
+
+#: assets/js/issues.js:665
+msgid "Restored to the open list."
+msgstr ""
+
+#: assets/js/repairs.js:75
+msgid "Putting the earlier version back…"
+msgstr ""
+
+#: assets/js/repairs.js:92
+msgid "This repair could not be undone."
+msgstr ""
+
+#: assets/js/repairs.js:112
+msgid "This repair cannot be undone."
+msgstr ""
+
+#: assets/js/scan.js:323
+msgid "Scan resumed."
+msgstr ""
+
+#: assets/js/scan.js:325
+msgid "Scan paused."
+msgstr ""
+
+#: assets/js/scan.js:326
+msgid "Scan cancelled."
+msgstr ""
+
+#: assets/js/scan.js:327
+msgid "Scan failed."
+msgstr ""
+
+#. translators: %s: Number of media references found.
+#: assets/js/scan.js:330
+#, js-format
+msgid "Scan complete. %s references found."
+msgstr ""
+
+#: assets/js/scan.js:451
+msgid "The scan could not be updated. Please reload the page."
+msgstr ""
+
+#: assets/js/scan.js:459
+msgid "Connection problem. Retrying…"
+msgstr ""
+
+#: assets/js/scan.js:464
+msgid "The scan could not be reached. Your progress is saved on the server."
+msgstr ""
+
+#: assets/js/scan.js:534
+msgid "Scan started."
+msgstr ""
+
+#: assets/js/scan.js:579
+msgid "That did not work. Please try again."
+msgstr ""
+
+#: assets/js/settings.js:93
+msgid "Settings saved."
+msgstr ""
+
+#: assets/js/settings.js:96
+msgid "Settings could not be saved. Please try again."
+msgstr ""
