@@ -2,9 +2,9 @@
 Contributors: potensdigital
 Tags: media, broken images, missing files, media library, thumbnails
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,7 +89,7 @@ It is not an image optimiser, a CDN, a backup plugin, a security scanner, an SEO
 
 = Privacy =
 
-Media File Fixer does not send your website URL, media URLs, content, scan results, or any analytics to Media File Fixer or Potens Digital. There is no telemetry, no tracking, no account, and no external service to sign up for.
+Media File Fixer has no automatic telemetry or tracking. It does not send your website URL, media URLs, content, scan results, or any analytics to Media File Fixer or Potens Digital, and there is no account or external service to sign up for. The one exception is optional deactivation feedback, which is sent only when you explicitly agree to send it (see "Deactivation feedback" below).
 
 Suggested privacy policy text is available under Settings → Privacy.
 
@@ -100,6 +100,21 @@ Out of the box, Media File Fixer contacts no other website. External media check
 While it is on, scans and re-checks send a HEAD request (or a GET request limited to 1 KB) directly to each external media URL found in your content, to find out whether that file still loads. These requests go to whichever third-party servers host those files, never to Media File Fixer or Potens Digital, and those servers' own terms and privacy policies apply. Each server receives your server's IP address, the address of the file, and a user agent naming the plugin and its version. The requests carry no cookies, no login details and no information about your visitors. Private and internal network addresses are never contacted.
 
 While it is off, no lookup or request is made for external files. They are reported as Not Checked and left out of the health score. Turning the setting off also stops a scan that is already running from contacting anyone, from its next batch on.
+
+= Deactivation feedback =
+
+When you click **Deactivate** for Media File Fixer on the Plugins screen, a short **Quick Feedback** form asks why. Answering is optional, and nothing is selected for you.
+
+* **Nothing is sent unless you choose a reason and tick** "I agree to send my selected reason and any feedback I enter to Media File Fixer to help improve the plugin." Without both, **Deactivate** simply deactivates the plugin and sends nothing. **Cancel** (or Escape) keeps the plugin active and sends nothing.
+* **What is sent:** the reason you chose and, only for "Other", the text you typed (up to 1,000 characters). Please do not type passwords, license keys or personal information there. A random one-time number is sent with it only so that a double click is not stored twice.
+* **What is not sent:** your website address, e-mail address, username, license, installation identifier, media, content, settings or anything about your visitors.
+* **Where it goes:** to the Media File Fixer server at api.mediafilefixer.com, operated by Potens Digital, through your own WordPress site (so the server sees your web server's IP address, which is used only to limit abuse, is not stored with the feedback and is not written to the service's application log; the hosting provider's own web server logs, as for any website, may record it).
+* **Why:** to understand why people stop using the plugin and what to improve.
+* **Who can see it:** only authorized members of the Media File Fixer team at Potens Digital, in an internal dashboard and in exports they make for analysis. It is never shown publicly or shared with anyone else.
+* **How long it is kept:** 12 months, then deleted automatically. It is not linked to any customer account or license. Restricted server backups may still contain deleted feedback until they are rotated out, at most 12 months later.
+* **When it is not shown:** feedback is never requested when the plugin is deactivated with a bulk action, by WP-CLI, by another plugin, or when JavaScript is off, and nothing is sent when the plugin is activated or updated. If sending fails, the plugin is still deactivated and nothing is retried.
+
+Privacy policy: https://mediafilefixer.com/privacy-policy/
 
 = Requirements =
 
@@ -143,7 +158,7 @@ From your own Media Library, by rules you can read: the same file name in anothe
 
 = Does it send anything to your servers? =
 
-No. See the Privacy section above. The only outbound requests the plugin can make are the optional checks of external media, which are off until an administrator turns them on and go to the host serving that file, not to us.
+Not automatically: there is no telemetry or tracking. The only time anything goes to Media File Fixer is optional deactivation feedback, and only when you pick a reason and tick the box agreeing to send it ("Deactivation feedback" above). The other outbound requests the plugin can make are the optional checks of external media, which are off until an administrator turns them on and go to the host serving that file, not to us.
 
 = Does it contact other websites? =
 
@@ -208,6 +223,11 @@ Yes. The admin screens are checked against WCAG 2.1 A and AA with automated tool
 7. Settings. External media checks stay off until you turn them on, and scheduled scans and email notifications are clearly marked as features the free plugin does not include.
 
 == Changelog ==
+
+= 1.0.1 =
+* New: an optional **Quick Feedback** form when you deactivate Media File Fixer from the Plugins screen. Choosing a reason is optional, and feedback is sent to Media File Fixer only if you choose a reason and tick the box agreeing to send it. Otherwise Deactivate works exactly as before and nothing is sent. Bulk actions and WP-CLI are unchanged.
+* Tested with WordPress 7.2.
+* No other behaviour changed. Your scans, issues, repair history and settings are kept.
 
 = 1.0.0 =
 * First stable release. Everything listed below, from detection and diagnosis to repairs you can preview and undo, Elementor Image widgets and replacement suggestions, tested on PHP 7.4 to 8.4, MySQL 5.7 and 8.0, MariaDB 10.11 and WordPress 6.5 to 7.1.
@@ -360,6 +380,9 @@ Yes. The admin screens are checked against WCAG 2.1 A and AA with automated tool
 * Branded admin application shell: Dashboard, Scan, Issues, Issue Details, and Settings screens.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Adds an optional feedback form when you deactivate the plugin. Nothing is sent unless you choose a reason and agree to send it.
 
 = 1.0.0 =
 The first stable release. Checking media on other websites is now off until you turn it on in Settings, and the menu item moves to the bottom of the admin menu. Your scans, issues and repair history are kept.

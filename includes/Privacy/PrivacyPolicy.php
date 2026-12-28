@@ -12,7 +12,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Adds Media File Fixer's section to Settings → Privacy → Suggested text.
  *
- * The plugin collects nothing about visitors and sends nothing to Potens Digital, so there is no
+ * The plugin collects nothing about visitors and sends nothing to Potens Digital without consent (the
+ * one exception is consented deactivation feedback, 1.0.1), so there is no
  * personal-data exporter or eraser (CLAUDE.md Phase 9): the only person named in its data is the
  * logged-in administrator who ran a repair or ignored an issue, recorded as an ID so the repair
  * history can say who changed what — the audit trail that makes undoing a repair accountable.
@@ -58,7 +59,11 @@ final class PrivacyPolicy {
 			),
 			array(
 				__( 'What leaves this website', 'media-file-fixer' ),
-				__( 'Media File Fixer sends nothing to its developers. By default it contacts no other website. If an administrator turns on “Check external media URLs”, the plugin asks the websites your own content already loads media from whether those files still exist, by sending a small request directly to each file’s address. Those servers see this server’s IP address, the address of the file and a user agent naming the plugin and its version. The requests contain no information about visitors, no cookies and no login details. Private and internal network addresses are never contacted. Turning the setting off stops these requests.', 'media-file-fixer' ),
+				__( 'Media File Fixer has no automatic telemetry or tracking. By default it contacts no other website. If an administrator turns on “Check external media URLs”, the plugin asks the websites your own content already loads media from whether those files still exist, by sending a small request directly to each file’s address. Those servers see this server’s IP address, the address of the file and a user agent naming the plugin and its version. The requests contain no information about visitors, no cookies and no login details. Private and internal network addresses are never contacted. Turning the setting off stops these requests.', 'media-file-fixer' ),
+			),
+			array(
+				__( 'Optional deactivation feedback', 'media-file-fixer' ),
+				__( 'When an administrator deactivates Media File Fixer from the Plugins screen, a form asks why. Nothing is sent unless the administrator chooses a reason and ticks a box agreeing to send it. Then the chosen reason and, for “Other”, the text typed are sent to the Media File Fixer server (api.mediafilefixer.com, operated by Potens Digital) with a random one-time number that prevents duplicates. No website address, e-mail address, username, license or visitor information is sent. The server sees this server’s IP address, uses it only to limit abuse and does not store it with the feedback. Only authorized members of the Media File Fixer team can see it, in an internal dashboard and in exports made for analysis. Feedback is kept for 12 months and then deleted; restricted server backups may hold it for at most 12 months longer. See https://mediafilefixer.com/privacy-policy/.', 'media-file-fixer' ),
 			),
 			array(
 				__( 'How long it is kept', 'media-file-fixer' ),

@@ -3,7 +3,7 @@
  * Plugin Name:       Media File Fixer
  * Plugin URI:        https://mediafilefixer.com/
  * Description:       Find broken images and media files, see everywhere they are used, understand why they broke, and repair them safely.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Potens Digital
@@ -23,7 +23,7 @@ if ( defined( 'MEDIA_FILE_FIXER_VERSION' ) ) {
 	return;
 }
 
-define( 'MEDIA_FILE_FIXER_VERSION', '1.0.0' );
+define( 'MEDIA_FILE_FIXER_VERSION', '1.0.1' );
 define( 'MEDIA_FILE_FIXER_FILE', __FILE__ );
 define( 'MEDIA_FILE_FIXER_PATH', plugin_dir_path( __FILE__ ) );
 define( 'MEDIA_FILE_FIXER_URL', plugin_dir_url( __FILE__ ) );

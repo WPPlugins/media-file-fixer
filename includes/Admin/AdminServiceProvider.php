@@ -23,6 +23,8 @@ use MediaFileFixer\Database\Repositories\ReferenceRepository;
 use MediaFileFixer\Database\Repositories\RepairRepository;
 use MediaFileFixer\Database\Repositories\ResourceRepository;
 use MediaFileFixer\Database\Repositories\ScanRepository;
+use MediaFileFixer\Feedback\DeactivationFeedback;
+use MediaFileFixer\Feedback\FeedbackClient;
 use MediaFileFixer\Scanner\ScanPresenter;
 use MediaFileFixer\Repair\Candidates\CandidateMatcher;
 use MediaFileFixer\Repair\RepairService;
@@ -141,6 +143,14 @@ final class AdminServiceProvider implements ServiceProviderInterface {
 				return new Assets( $c->get( Menu::class ) );
 			}
 		);
+
+		// Optional deactivation feedback on the Plugins screen (1.0.1). Sends nothing without consent.
+		$container->set(
+			DeactivationFeedback::class,
+			static function ( Container $c ): DeactivationFeedback {
+				return new DeactivationFeedback( new FeedbackClient( $c->get( LoggerInterface::class ) ) );
+			}
+		);
 	}
 
 	/**
@@ -155,5 +165,6 @@ final class AdminServiceProvider implements ServiceProviderInterface {
 
 		$container->get( Menu::class )->register_hooks();
 		$container->get( Assets::class )->register_hooks();
+		$container->get( DeactivationFeedback::class )->register_hooks();
 	}
 }

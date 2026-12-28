@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Media File Fixer 1.0.0\n"
+"Project-Id-Version: Media File Fixer 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/media-file-fixer\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-09T12:39:54+00:00\n"
+"POT-Creation-Date: 2026-12-28T18:21:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: media-file-fixer\n"
@@ -17,7 +17,8 @@ msgstr ""
 #. Plugin Name of the plugin
 #: media-file-fixer.php
 #: includes/Core/Edition.php:72
-#: includes/Privacy/PrivacyPolicy.php:41
+#: includes/Privacy/PrivacyPolicy.php:42
+#: templates/admin/deactivation-feedback.php:33
 msgid "Media File Fixer"
 msgstr ""
 
@@ -592,6 +593,7 @@ msgstr ""
 
 #: includes/Admin/Screens/IssuesScreen.php:573
 #: includes/Admin/Screens/RepairHistoryScreen.php:245
+#: templates/admin/deactivation-feedback.php:80
 msgid "Cancel"
 msgstr ""
 
@@ -1508,6 +1510,38 @@ msgstr ""
 msgid "Notice"
 msgstr ""
 
+#: includes/Feedback/DeactivationFeedback.php:81
+msgid "I no longer need the plugin."
+msgstr ""
+
+#: includes/Feedback/DeactivationFeedback.php:82
+msgid "I found a better plugin."
+msgstr ""
+
+#: includes/Feedback/DeactivationFeedback.php:83
+msgid "The plugin isn't working as expected."
+msgstr ""
+
+#: includes/Feedback/DeactivationFeedback.php:84
+msgid "The plugin is slowing down my website."
+msgstr ""
+
+#: includes/Feedback/DeactivationFeedback.php:85
+msgid "A feature I need is missing."
+msgstr ""
+
+#: includes/Feedback/DeactivationFeedback.php:86
+msgid "The plugin is difficult to use."
+msgstr ""
+
+#: includes/Feedback/DeactivationFeedback.php:87
+msgid "I'm temporarily deactivating the plugin."
+msgstr ""
+
+#: includes/Feedback/DeactivationFeedback.php:88
+msgid "Other."
+msgstr ""
+
 #: includes/Health/HealthRating.php:37
 msgid "Excellent"
 msgstr ""
@@ -1598,35 +1632,43 @@ msgstr ""
 msgid "Audio"
 msgstr ""
 
-#: includes/Privacy/PrivacyPolicy.php:52
+#: includes/Privacy/PrivacyPolicy.php:53
 msgid "What this plugin stores"
 msgstr ""
 
-#: includes/Privacy/PrivacyPolicy.php:53
+#: includes/Privacy/PrivacyPolicy.php:54
 msgid "Media File Fixer records where media files are used on this website, whether those files are reachable, what is wrong with them, and every repair made with the plugin. This information describes your own website and its files. It contains no information about visitors: no names, email addresses, IP addresses, cookies or behaviour."
 msgstr ""
 
-#: includes/Privacy/PrivacyPolicy.php:56
+#: includes/Privacy/PrivacyPolicy.php:57
 msgid "Who is recorded"
 msgstr ""
 
-#: includes/Privacy/PrivacyPolicy.php:57
+#: includes/Privacy/PrivacyPolicy.php:58
 msgid "When a logged-in administrator repairs a file, undoes a repair or ignores an issue, the plugin records which user account did it, so the repair history can show who changed what and a repair can be undone safely. No other account information is stored."
 msgstr ""
 
-#: includes/Privacy/PrivacyPolicy.php:60
+#: includes/Privacy/PrivacyPolicy.php:61
 msgid "What leaves this website"
 msgstr ""
 
-#: includes/Privacy/PrivacyPolicy.php:61
-msgid "Media File Fixer sends nothing to its developers. By default it contacts no other website. If an administrator turns on “Check external media URLs”, the plugin asks the websites your own content already loads media from whether those files still exist, by sending a small request directly to each file’s address. Those servers see this server’s IP address, the address of the file and a user agent naming the plugin and its version. The requests contain no information about visitors, no cookies and no login details. Private and internal network addresses are never contacted. Turning the setting off stops these requests."
-msgstr ""
-
-#: includes/Privacy/PrivacyPolicy.php:64
-msgid "How long it is kept"
+#: includes/Privacy/PrivacyPolicy.php:62
+msgid "Media File Fixer has no automatic telemetry or tracking. By default it contacts no other website. If an administrator turns on “Check external media URLs”, the plugin asks the websites your own content already loads media from whether those files still exist, by sending a small request directly to each file’s address. Those servers see this server’s IP address, the address of the file and a user agent naming the plugin and its version. The requests contain no information about visitors, no cookies and no login details. Private and internal network addresses are never contacted. Turning the setting off stops these requests."
 msgstr ""
 
 #: includes/Privacy/PrivacyPolicy.php:65
+msgid "Optional deactivation feedback"
+msgstr ""
+
+#: includes/Privacy/PrivacyPolicy.php:66
+msgid "When an administrator deactivates Media File Fixer from the Plugins screen, a form asks why. Nothing is sent unless the administrator chooses a reason and ticks a box agreeing to send it. Then the chosen reason and, for “Other”, the text typed are sent to the Media File Fixer server (api.mediafilefixer.com, operated by Potens Digital) with a random one-time number that prevents duplicates. No website address, e-mail address, username, license or visitor information is sent. The server sees this server’s IP address, uses it only to limit abuse and does not store it with the feedback. Only authorized members of the Media File Fixer team can see it, in an internal dashboard and in exports made for analysis. Feedback is kept for 12 months and then deleted; restricted server backups may hold it for at most 12 months longer. See https://mediafilefixer.com/privacy-policy/."
+msgstr ""
+
+#: includes/Privacy/PrivacyPolicy.php:69
+msgid "How long it is kept"
+msgstr ""
+
+#: includes/Privacy/PrivacyPolicy.php:70
 msgid "Scan results, issues and repair history are kept until you remove them. Deactivating the plugin keeps everything. Deleting the plugin removes its data only if “Delete Data on Uninstall” was switched on in its settings first; your media files are never deleted."
 msgstr ""
 
@@ -2444,6 +2486,73 @@ msgstr ""
 msgid "Media File Fixer requires PHP %1$s+ and WordPress %2$s+. This site runs PHP %3$s and WordPress %4$s, so the plugin has not been loaded."
 msgstr ""
 
+#: templates/admin/deactivation-feedback.php:26
+msgid "Please tell us why, or untick the consent box below to deactivate without sending feedback."
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:27
+msgid "Please keep your reason to 1,000 characters or fewer."
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:28
+msgid "Deactivating…"
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:34
+msgid "Close and keep Media File Fixer active"
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:39
+msgid "Quick Feedback"
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:40
+msgid "We're sorry to see you go. Please let us know why you're deactivating Media File Fixer. Your feedback helps us improve."
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:43
+msgid "Why are you deactivating Media File Fixer? (optional)"
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:52
+msgid "Please tell us why."
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:53
+msgid "(required to send feedback)"
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:55
+msgid "Share your reason for deactivating Media File Fixer..."
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:57
+msgid "Please do not include passwords, license keys or personal information."
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:69
+msgid "I agree to send my selected reason and any feedback I enter to Media File Fixer to help improve the plugin."
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:72
+msgid "Feedback is optional. It is sent to the Media File Fixer server only if you tick this box; otherwise Deactivate simply deactivates the plugin and sends nothing."
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:73
+msgid "Privacy Policy"
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:73
+#: templates/admin/partials/appbar.php:59
+#: templates/admin/partials/appbar.php:65
+#: templates/admin/screens/settings.php:90
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: templates/admin/deactivation-feedback.php:81
+msgid "Deactivate"
+msgstr ""
+
 #: templates/admin/partials/appbar.php:30
 msgid "Media File Fixer sections"
 msgstr ""
@@ -2454,12 +2563,6 @@ msgstr ""
 
 #: templates/admin/partials/appbar.php:58
 msgid "Help"
-msgstr ""
-
-#: templates/admin/partials/appbar.php:59
-#: templates/admin/partials/appbar.php:65
-#: templates/admin/screens/settings.php:90
-msgid "(opens in a new tab)"
 msgstr ""
 
 #: templates/admin/screens/dashboard.php:119
