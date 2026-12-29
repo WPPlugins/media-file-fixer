@@ -4,7 +4,7 @@ Tags: media, broken images, missing files, media library, thumbnails
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,7 +89,7 @@ It is not an image optimiser, a CDN, a backup plugin, a security scanner, an SEO
 
 = Privacy =
 
-Media File Fixer has no automatic telemetry or tracking. It does not send your website URL, media URLs, content, scan results, or any analytics to Media File Fixer or Potens Digital, and there is no account or external service to sign up for. The one exception is optional deactivation feedback, which is sent only when you explicitly agree to send it (see "Deactivation feedback" below).
+Media File Fixer does not track you or your visitors, and nothing is sent without your consent. By default it sends nothing to Media File Fixer or Potens Digital, and there is no account or registration. Two things can be sent to Media File Fixer, each only after you choose to: optional installation analytics, if an administrator turns them on in Settings (see "Installation analytics" below), and optional deactivation feedback, if you choose a reason and agree to send it (see "Deactivation feedback" below). Media URLs, content and scan results are never sent to Media File Fixer.
 
 Suggested privacy policy text is available under Settings → Privacy.
 
@@ -100,6 +100,18 @@ Out of the box, Media File Fixer contacts no other website. External media check
 While it is on, scans and re-checks send a HEAD request (or a GET request limited to 1 KB) directly to each external media URL found in your content, to find out whether that file still loads. These requests go to whichever third-party servers host those files, never to Media File Fixer or Potens Digital, and those servers' own terms and privacy policies apply. Each server receives your server's IP address, the address of the file, and a user agent naming the plugin and its version. The requests carry no cookies, no login details and no information about your visitors. Private and internal network addresses are never contacted.
 
 While it is off, no lookup or request is made for external files. They are reported as Not Checked and left out of the health score. Turning the setting off also stops a scan that is already running from contacting anyone, from its next batch on.
+
+= Installation analytics =
+
+Under Media File Fixer → Settings → **Help Improve**, you can choose to share a few technical facts about this installation. It is **off by default** — for new installations and for sites updating from earlier versions — and every feature works the same whether it is on or off. No account or registration is needed.
+
+* **What is sent, only while it is on:** this site's domain (for example example.com — never a page address, path or query string), a random installation ID created by the plugin, the Media File Fixer, WordPress and PHP versions, whether Free or Pro is installed, and when the plugin is activated or deactivated. The server records when the installation first reported and when it last checked in, using its own clock.
+* **What is never sent:** e-mail addresses, usernames, passwords, license keys, content, media files or their addresses, or anything about your visitors. The data is not linked to any customer account, license or deactivation feedback.
+* **When:** once when you turn it on, then one short check-in a day through WordPress's scheduled tasks, and a short report when the plugin is activated or deactivated. Never on a visit to your site's front end. If the Media File Fixer server cannot be reached, nothing is retried until the next day and nothing in the plugin waits for it.
+* **Where it goes and why:** to the Media File Fixer server at api.mediafilefixer.com, operated by Potens Digital, to see which WordPress and PHP versions to support and test and how updates are adopted. The server sees your web server's IP address; it is used only to limit abuse and is not stored with the analytics.
+* **Who can see it:** only authorized members of the Media File Fixer team, in an internal dashboard and in exports they make for analysis. It is never sold or published.
+* **Turning it off** stops all reporting immediately. Data already sent stops updating and is deleted automatically once an installation has not checked in for 13 months, or straight away with **Delete analytics data**, which sends one deletion request. Restricted server backups may still contain deleted data until they are rotated out, at most 12 months later.
+* A copy of your site on another domain (a staging copy or a move) reports as a separate installation.
 
 = Deactivation feedback =
 
@@ -112,7 +124,7 @@ When you click **Deactivate** for Media File Fixer on the Plugins screen, a shor
 * **Why:** to understand why people stop using the plugin and what to improve.
 * **Who can see it:** only authorized members of the Media File Fixer team at Potens Digital, in an internal dashboard and in exports they make for analysis. It is never shown publicly or shared with anyone else.
 * **How long it is kept:** 12 months, then deleted automatically. It is not linked to any customer account or license. Restricted server backups may still contain deleted feedback until they are rotated out, at most 12 months later.
-* **When it is not shown:** feedback is never requested when the plugin is deactivated with a bulk action, by WP-CLI, by another plugin, or when JavaScript is off, and nothing is sent when the plugin is activated or updated. If sending fails, the plugin is still deactivated and nothing is retried.
+* **When it is not shown:** feedback is never requested when the plugin is deactivated with a bulk action, by WP-CLI, by another plugin, or when JavaScript is off, and no feedback is sent when the plugin is activated or updated. If sending fails, the plugin is still deactivated and nothing is retried.
 
 Privacy policy: https://mediafilefixer.com/privacy-policy/
 
@@ -158,7 +170,7 @@ From your own Media Library, by rules you can read: the same file name in anothe
 
 = Does it send anything to your servers? =
 
-Not automatically: there is no telemetry or tracking. The only time anything goes to Media File Fixer is optional deactivation feedback, and only when you pick a reason and tick the box agreeing to send it ("Deactivation feedback" above). The other outbound requests the plugin can make are the optional checks of external media, which are off until an administrator turns them on and go to the host serving that file, not to us.
+Not unless you choose to. There is no tracking, and nothing goes to Media File Fixer by default. Two things can, each only after you opt in: installation analytics, if an administrator turns on **Share installation analytics** in Settings ("Installation analytics" above), and deactivation feedback, if you pick a reason and tick the box agreeing to send it ("Deactivation feedback" above). The other outbound requests the plugin can make are the optional checks of external media, which are off until an administrator turns them on and go to the host serving that file, not to us.
 
 = Does it contact other websites? =
 
@@ -202,7 +214,7 @@ No. Nothing is loaded on the front end — no scripts and no styles, and none of
 
 = Does it work on multisite? =
 
-Yes. Each site in a network gets its own tables and its own scans and issues. There is no network-wide dashboard.
+Yes. Each site in a network gets its own tables and its own scans and issues. There is no network-wide dashboard. Each site also decides about installation analytics on its own: turning sharing on for one site never turns it on for another, and every site that opts in has its own random installation ID.
 
 = How long does a scan take? =
 
@@ -223,6 +235,11 @@ Yes. The admin screens are checked against WCAG 2.1 A and AA with automated tool
 7. Settings. External media checks stay off until you turn them on, and scheduled scans and email notifications are clearly marked as features the free plugin does not include.
 
 == Changelog ==
+
+= 1.0.2 =
+* New: optional installation analytics under Settings → **Help Improve**. Off by default (also after updating); when an administrator turns it on, the site's domain, a random installation ID, the plugin, WordPress and PHP versions, Free or Pro, and activation or deactivation are shared once a day. Turning it off stops all reporting at once, and **Delete analytics data** removes what was sent.
+* Improved: deactivation feedback now waits up to 5 seconds for the Media File Fixer server instead of 3, so feedback is not lost on hosts with slow DNS. Deactivation still goes ahead whatever happens, and nothing is retried.
+* No other behaviour changed. Your scans, issues, repair history and settings are kept.
 
 = 1.0.1 =
 * New: an optional **Quick Feedback** form when you deactivate Media File Fixer from the Plugins screen. Choosing a reason is optional, and feedback is sent to Media File Fixer only if you choose a reason and tick the box agreeing to send it. Otherwise Deactivate works exactly as before and nothing is sent. Bulk actions and WP-CLI are unchanged.
@@ -380,6 +397,9 @@ Yes. The admin screens are checked against WCAG 2.1 A and AA with automated tool
 * Branded admin application shell: Dashboard, Scan, Issues, Issue Details, and Settings screens.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Adds optional installation analytics, off unless an administrator turns it on, and makes deactivation feedback more reliable on slow networks.
 
 = 1.0.1 =
 Adds an optional feedback form when you deactivate the plugin. Nothing is sent unless you choose a reason and agree to send it.

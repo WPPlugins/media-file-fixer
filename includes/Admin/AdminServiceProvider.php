@@ -7,6 +7,7 @@
 
 namespace MediaFileFixer\Admin;
 
+use MediaFileFixer\Analytics\InstallationAnalytics;
 use MediaFileFixer\Admin\Screens\DashboardScreen;
 use MediaFileFixer\Admin\Screens\IssuesScreen;
 use MediaFileFixer\Admin\Screens\RepairHistoryScreen;
@@ -95,7 +96,7 @@ final class AdminServiceProvider implements ServiceProviderInterface {
 						new ScanScreen( $renderer, $overview ),
 						new IssuesScreen( $renderer, $prompts, $issues ),
 						new RepairHistoryScreen( $renderer, $repairs ),
-						new SettingsScreen( $renderer, $settings, $prompts ),
+						new SettingsScreen( $renderer, $settings, $prompts, $c->has( InstallationAnalytics::class ) ? $c->get( InstallationAnalytics::class ) : null ),
 					)
 				);
 			}

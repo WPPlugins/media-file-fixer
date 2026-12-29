@@ -8,6 +8,7 @@
 namespace MediaFileFixer\Rest;
 
 use MediaFileFixer\Contracts\ServiceProviderInterface;
+use MediaFileFixer\Analytics\InstallationAnalytics;
 use MediaFileFixer\Core\Capabilities;
 use MediaFileFixer\Core\Container;
 use MediaFileFixer\Core\Settings;
@@ -72,6 +73,13 @@ final class RestServiceProvider implements ServiceProviderInterface {
 		);
 
 		$container->set(
+			AnalyticsController::class,
+			static function ( Container $c ): AnalyticsController {
+				return new AnalyticsController( $c->get( Capabilities::class ), $c->get( InstallationAnalytics::class ) );
+			}
+		);
+
+		$container->set(
 			ScansController::class,
 			static function ( Container $c ): ScansController {
 				return new ScansController( $c->get( Capabilities::class ), $c->get( ScanService::class ), $c->get( ScanRepository::class ), $c->get( ScanPresenter::class ) );
@@ -108,6 +116,7 @@ final class RestServiceProvider implements ServiceProviderInterface {
 			ScansController::class,
 			IssuesController::class,
 			RepairsController::class,
+			AnalyticsController::class,
 		);
 	}
 }

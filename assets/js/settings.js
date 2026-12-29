@@ -107,12 +107,56 @@
 		} );
 	}
 
+	/**
+	 * "Delete analytics data": one confirmed request to the plugin's own REST route, which sends the
+	 * deletion request to Media File Fixer.
+	 *
+	 * @param {HTMLElement} form Settings form.
+	 */
+	function initAnalyticsDelete( form ) {
+		const button = form.querySelector( '[data-mff-analytics-delete]' );
+		const box = form.querySelector( '[data-mff-analytics]' );
+
+		if ( ! button || ! box ) {
+			return;
+		}
+
+		const status = box.querySelector( '[data-mff-analytics-status]' );
+		const state = box.querySelector( '[data-mff-analytics-state]' );
+
+		button.addEventListener( 'click', () => {
+			// eslint-disable-next-line no-alert -- A deletion deserves an explicit confirmation.
+			if ( button.disabled || ! window.confirm( __( 'Delete the installation analytics already sent from this site? This sends one deletion request to Media File Fixer.', 'media-file-fixer' ) ) ) {
+				return;
+			}
+
+			button.disabled = true;
+			button.setAttribute( 'aria-busy', 'true' );
+			status.hidden = true;
+
+			wp.apiFetch( { path: '/' + config.restNamespace + '/analytics/delete', method: 'POST' } )
+				.then( ( answer ) => {
+					setStatus( status, 'success', answer && answer.message ? answer.message : __( 'Deleted.', 'media-file-fixer' ) );
+					if ( state ) {
+						state.textContent = __( 'No installation analytics from this site are on record.', 'media-file-fixer' );
+					}
+					button.hidden = true;
+				} )
+				.catch( ( error ) => {
+					setStatus( status, 'error', error && error.message ? error.message : __( 'The deletion request could not be sent. Please try again.', 'media-file-fixer' ) );
+					button.disabled = false;
+				} )
+				.finally( () => button.removeAttribute( 'aria-busy' ) );
+		} );
+	}
+
 	wp.domReady( () => {
 		const form = document.querySelector( '.mff-app [data-mff-settings-form]' );
 
 		if ( form && config && config.restNamespace ) {
 			initSections( form );
 			initSave( form );
+			initAnalyticsDelete( form );
 		}
 	} );
 } )( window.wp, window.mediaFileFixerAdmin );

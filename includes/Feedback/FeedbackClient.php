@@ -25,8 +25,14 @@ final class FeedbackClient {
 	/** Where feedback goes. Write-only: nothing reads feedback back over HTTP. */
 	const ENDPOINT = 'https://api.mediafilefixer.com/api/v1/feedback/deactivation';
 
-	/** Seconds the request may take. Deactivation waits for this at most. */
-	const TIMEOUT = 3;
+	/**
+	 * Seconds the request may take. Deactivation waits for this at most.
+	 *
+	 * 5 since 1.0.2 (was 3): measured on a host whose PHP cURL spends 2 s on every DNS lookup, a normal
+	 * submission took 2.7 s and two of nine consented ones were lost at 3 s. At 5 s a reply arriving
+	 * within 4.8 s is received; anything slower still fails at exactly 5 s and deactivation goes ahead.
+	 */
+	const TIMEOUT = 5;
 
 	/**
 	 * Logger.

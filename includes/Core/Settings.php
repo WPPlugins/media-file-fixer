@@ -33,11 +33,22 @@ class Settings {
 	const EXTERNAL_CHECKS = 'check_external_media';
 
 	/**
-	 * Cached, sanitized settings for the current request.
+	 * The administrator's consent to share installation analytics with Media File Fixer (Free 1.0.2).
 	 *
-	 * @var array<string, mixed>|null
+	 * Off by default, for new installs and for sites updating from 1.0.1 alike (the key did not exist
+	 * before, so nothing stored can be read as consent). Separate from external media checks and from
+	 * deactivation feedback: each is its own decision.
 	 */
-	private $cache = null;
+	const ANALYTICS = 'share_installation_analytics';
+
+	/**
+	 * Cached, sanitized settings for the current request, per site. On a multisite network one request
+	 * can switch between sites (`switch_to_blog()`), and each site's settings — its consents above
+	 * all — must be its own: a single shared cache let one site's choices answer for another.
+	 *
+	 * @var array<int, array<string, mixed>>
+	 */
+	private $cache = array();
 
 	/**
 	 * Settings schema.
@@ -66,6 +77,12 @@ class Settings {
 				'default'     => true,
 				'label'       => __( 'Auto-suggest Replacements', 'media-file-fixer' ),
 				'description' => __( 'Suggest similar files from your Media Library when a file is missing.', 'media-file-fixer' ),
+			),
+			self::ANALYTICS            => array(
+				'type'        => 'boolean',
+				'default'     => false,
+				'label'       => __( 'Share installation analytics', 'media-file-fixer' ),
+				'description' => __( 'Send Media File Fixer this site’s domain, a random installation ID, the plugin, WordPress and PHP versions, whether Free or Pro is installed, and activation or deactivation, once a day. Nothing is sent while this is off.', 'media-file-fixer' ),
 			),
 			'debug_logging'            => array(
 				'type'        => 'boolean',
@@ -103,12 +120,14 @@ class Settings {
 	 * @return array<string, mixed>
 	 */
 	public function all(): array {
-		if ( null === $this->cache ) {
-			$stored      = get_option( self::OPTION, array() );
-			$this->cache = $this->sanitize( is_array( $stored ) ? $stored : array() );
+		$site = self::site();
+
+		if ( ! isset( $this->cache[ $site ] ) ) {
+			$stored               = get_option( self::OPTION, array() );
+			$this->cache[ $site ] = $this->sanitize( is_array( $stored ) ? $stored : array() );
 		}
 
-		return $this->cache;
+		return $this->cache[ $site ];
 	}
 
 	/**
@@ -135,7 +154,7 @@ class Settings {
 		$settings = $this->sanitize( array_merge( $this->all(), $values ) );
 
 		update_option( self::OPTION, $settings, true );
-		$this->cache = $settings;
+		$this->cache[ self::site() ] = $settings;
 
 		return $settings;
 	}
@@ -147,7 +166,7 @@ class Settings {
 	 */
 	public function ensure_defaults(): void {
 		add_option( self::OPTION, $this->defaults(), '', true );
-		$this->cache = null;
+		$this->cache = array();
 	}
 
 	/**
@@ -185,11 +204,18 @@ class Settings {
 	}
 
 	/**
+	 * The site the cache entry belongs to (always 1 on a single site; 0 outside WordPress).
+	 */
+	private static function site(): int {
+		return function_exists( 'get_current_blog_id' ) ? (int) get_current_blog_id() : 0;
+	}
+
+	/**
 	 * Clears the per-request cache (used after external option changes).
 	 *
 	 * @return void
 	 */
 	public function flush_cache(): void {
-		$this->cache = null;
+		$this->cache = array();
 	}
 }

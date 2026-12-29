@@ -30,6 +30,13 @@ final class Activator {
 		$installer = Plugin::instance()->container()->get( Installer::class );
 		$installer->maybe_upgrade();
 
+		// Analytics: report the activation and resume the daily check-in, only when switched on.
+		try {
+			Plugin::instance()->container()->get( \MediaFileFixer\Analytics\InstallationAnalytics::class )->activated();
+		} catch ( \Throwable $exception ) {
+			unset( $exception );
+		}
+
 		/**
 		 * Fires after Media File Fixer has been activated.
 		 *

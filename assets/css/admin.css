@@ -3255,3 +3255,44 @@
 		border: 1px solid CanvasText;
 	}
 }
+
+/* Settings → Help Improve Media File Fixer (Free 1.0.2) */
+.mff-app .mff-settings__intro {
+	margin: 0 0 var(--mff-gap);
+	color: var(--mff-text-secondary);
+	font-size: 13px;
+	line-height: 20px;
+}
+
+.mff-app .mff-settings__intro p {
+	margin: 0 0 10px;
+}
+
+.mff-app .mff-settings__intro-heading {
+	color: var(--mff-text);
+	font-weight: 600;
+}
+
+.mff-app .mff-settings__list {
+	margin: 0 0 10px 18px;
+	padding: 0;
+	list-style: disc;
+}
+
+.mff-app .mff-settings__list li {
+	margin: 0 0 4px;
+}
+
+.mff-app .mff-settings__record {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	margin-top: var(--mff-gap);
+	padding-top: var(--mff-gap);
+	border-top: 1px solid var(--mff-border);
+}
+
+.mff-app .mff-settings__record .mff-help {
+	margin: 0;
+}

@@ -17,7 +17,9 @@
 
 	var plugin = root.getAttribute( 'data-plugin' );
 	var max = parseInt( root.getAttribute( 'data-max' ), 10 ) || 1000;
-	var TIMEOUT = 5000;
+	// Longer than the server's own 5-second limit (FeedbackClient::TIMEOUT), so the browser never
+	// abandons a relay the server would still complete; deactivation then proceeds whatever happens.
+	var TIMEOUT = 7000;
 	var form = root.querySelector( 'form' );
 	var dialog = root.querySelector( '[role="dialog"]' );
 	var other = root.querySelector( '#mff-feedback-other' );

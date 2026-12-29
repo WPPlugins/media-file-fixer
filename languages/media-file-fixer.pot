@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Media File Fixer 1.0.1\n"
+"Project-Id-Version: Media File Fixer 1.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/media-file-fixer\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T18:21:01+00:00\n"
+"POT-Creation-Date: 2026-12-29T13:42:10+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: media-file-fixer\n"
@@ -82,8 +82,8 @@ msgstr ""
 
 #: includes/Admin/Navigation.php:61
 #: includes/Admin/Screens/DashboardScreen.php:230
-#: includes/Admin/Screens/SettingsScreen.php:74
-#: includes/Admin/Screens/SettingsScreen.php:141
+#: includes/Admin/Screens/SettingsScreen.php:84
+#: includes/Admin/Screens/SettingsScreen.php:176
 msgid "Settings"
 msgstr ""
 
@@ -1095,51 +1095,87 @@ msgstr ""
 msgid "Every attachment, including files not used anywhere yet."
 msgstr ""
 
-#: includes/Admin/Screens/SettingsScreen.php:67
+#: includes/Admin/Screens/SettingsScreen.php:77
 msgid "Settings — Media File Fixer"
 msgstr ""
 
-#: includes/Admin/Screens/SettingsScreen.php:111
+#: includes/Admin/Screens/SettingsScreen.php:121
 msgid "Scan Schedule"
 msgstr ""
 
-#: includes/Admin/Screens/SettingsScreen.php:112
+#: includes/Admin/Screens/SettingsScreen.php:122
 msgid "Manual scans only"
 msgstr ""
 
-#: includes/Admin/Screens/SettingsScreen.php:113
+#: includes/Admin/Screens/SettingsScreen.php:123
 msgid "Scheduled scans are available in Media File Fixer Pro."
 msgstr ""
 
-#: includes/Admin/Screens/SettingsScreen.php:118
+#: includes/Admin/Screens/SettingsScreen.php:128
 msgid "Email Notifications"
 msgstr ""
 
-#: includes/Admin/Screens/SettingsScreen.php:119
+#: includes/Admin/Screens/SettingsScreen.php:129
 msgid "Get notified when new issues are found. Available in Media File Fixer Pro."
 msgstr ""
 
-#: includes/Admin/Screens/SettingsScreen.php:142
+#: includes/Admin/Screens/SettingsScreen.php:158
+msgid "Help Improve"
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:159
+msgid "Help Improve Media File Fixer"
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:161
+msgid "You can choose to share a few technical facts about this installation with Media File Fixer. It helps us see which WordPress and PHP versions to support and test, and whether updates are being adopted. Sharing is optional and off unless you turn it on; every feature works the same either way, and no account or registration is needed."
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:163
+msgid "This site’s domain (for example example.com) — never a page address, path or query string"
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:164
+msgid "A random installation ID created by the plugin"
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:165
+msgid "The Media File Fixer, WordPress and PHP versions, and whether Free or Pro is installed"
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:166
+msgid "When the plugin is activated or deactivated, and a daily check-in; the times are recorded by our server"
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:168
+msgid "Never sent: e-mail addresses, usernames, passwords, license keys, content, media files or their addresses, or anything about your visitors. The data is not linked to any customer account or license."
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:169
+msgid "Turning this off stops all reporting immediately. Data already sent stops updating and is removed automatically after 13 months without a check-in — or delete it now with the button below, which sends one deletion request."
+msgstr ""
+
+#: includes/Admin/Screens/SettingsScreen.php:177
 msgid "Configure how Media File Fixer scans and manages your media files."
 msgstr ""
 
-#: includes/Admin/Screens/SettingsScreen.php:144
+#: includes/Admin/Screens/SettingsScreen.php:179
 msgid "Save Settings"
 msgstr ""
 
-#: includes/Admin/Screens/SettingsScreen.php:148
+#: includes/Admin/Screens/SettingsScreen.php:183
 msgid "General"
 msgstr ""
 
-#: includes/Admin/Screens/SettingsScreen.php:149
+#: includes/Admin/Screens/SettingsScreen.php:184
 msgid "General Settings"
 msgstr ""
 
-#: includes/Admin/Screens/SettingsScreen.php:155
+#: includes/Admin/Screens/SettingsScreen.php:191
 msgid "Advanced"
 msgstr ""
 
-#: includes/Admin/Screens/SettingsScreen.php:156
+#: includes/Admin/Screens/SettingsScreen.php:192
 msgid "Advanced Settings"
 msgstr ""
 
@@ -1151,43 +1187,51 @@ msgstr ""
 msgid "Media File Fixer Pro"
 msgstr ""
 
-#: includes/Core/Settings.php:55
+#: includes/Core/Settings.php:64
 msgid "Check external media URLs"
 msgstr ""
 
-#: includes/Core/Settings.php:56
+#: includes/Core/Settings.php:65
 msgid "When enabled, Media File Fixer sends requests to external media URLs found on your site to check whether those files are available. These requests are sent directly to the third-party servers hosting those files, which see your server’s IP address and the address of the file. While this is off, no request is sent and those files are reported as Not Checked."
 msgstr ""
 
-#: includes/Core/Settings.php:61
+#: includes/Core/Settings.php:70
 msgid "Check Thumbnails"
 msgstr ""
 
-#: includes/Core/Settings.php:62
+#: includes/Core/Settings.php:71
 msgid "Verify the generated image sizes (thumbnails) of Media Library images."
 msgstr ""
 
-#: includes/Core/Settings.php:67
+#: includes/Core/Settings.php:76
 msgid "Auto-suggest Replacements"
 msgstr ""
 
-#: includes/Core/Settings.php:68
+#: includes/Core/Settings.php:77
 msgid "Suggest similar files from your Media Library when a file is missing."
 msgstr ""
 
-#: includes/Core/Settings.php:73
+#: includes/Core/Settings.php:82
+msgid "Share installation analytics"
+msgstr ""
+
+#: includes/Core/Settings.php:83
+msgid "Send Media File Fixer this site’s domain, a random installation ID, the plugin, WordPress and PHP versions, whether Free or Pro is installed, and activation or deactivation, once a day. Nothing is sent while this is off."
+msgstr ""
+
+#: includes/Core/Settings.php:88
 msgid "Debug Logging"
 msgstr ""
 
-#: includes/Core/Settings.php:74
+#: includes/Core/Settings.php:89
 msgid "Write diagnostic messages to the PHP error log. Leave off unless troubleshooting."
 msgstr ""
 
-#: includes/Core/Settings.php:79
+#: includes/Core/Settings.php:94
 msgid "Delete Data on Uninstall"
 msgstr ""
 
-#: includes/Core/Settings.php:80
+#: includes/Core/Settings.php:95
 msgid "Remove Media File Fixer settings, scan results and history when the plugin is deleted. Your media files are never deleted."
 msgstr ""
 
@@ -1653,22 +1697,30 @@ msgid "What leaves this website"
 msgstr ""
 
 #: includes/Privacy/PrivacyPolicy.php:62
-msgid "Media File Fixer has no automatic telemetry or tracking. By default it contacts no other website. If an administrator turns on “Check external media URLs”, the plugin asks the websites your own content already loads media from whether those files still exist, by sending a small request directly to each file’s address. Those servers see this server’s IP address, the address of the file and a user agent naming the plugin and its version. The requests contain no information about visitors, no cookies and no login details. Private and internal network addresses are never contacted. Turning the setting off stops these requests."
+msgid "Media File Fixer does not track visitors and sends nothing without an administrator’s consent. By default it contacts no other website. If an administrator turns on “Check external media URLs”, the plugin asks the websites your own content already loads media from whether those files still exist, by sending a small request directly to each file’s address. Those servers see this server’s IP address, the address of the file and a user agent naming the plugin and its version. The requests contain no information about visitors, no cookies and no login details. Private and internal network addresses are never contacted. Turning the setting off stops these requests."
 msgstr ""
 
 #: includes/Privacy/PrivacyPolicy.php:65
-msgid "Optional deactivation feedback"
+msgid "Optional installation analytics"
 msgstr ""
 
 #: includes/Privacy/PrivacyPolicy.php:66
-msgid "When an administrator deactivates Media File Fixer from the Plugins screen, a form asks why. Nothing is sent unless the administrator chooses a reason and ticks a box agreeing to send it. Then the chosen reason and, for “Other”, the text typed are sent to the Media File Fixer server (api.mediafilefixer.com, operated by Potens Digital) with a random one-time number that prevents duplicates. No website address, e-mail address, username, license or visitor information is sent. The server sees this server’s IP address, uses it only to limit abuse and does not store it with the feedback. Only authorized members of the Media File Fixer team can see it, in an internal dashboard and in exports made for analysis. Feedback is kept for 12 months and then deleted; restricted server backups may hold it for at most 12 months longer. See https://mediafilefixer.com/privacy-policy/."
+msgid "Installation analytics are off by default. If an administrator turns on “Share installation analytics” in Media File Fixer → Settings, this website’s domain (host name only), a random installation ID, the Media File Fixer, WordPress and PHP versions, whether Free or Pro is installed, and activation and deactivation events are sent to the Media File Fixer server (api.mediafilefixer.com, operated by Potens Digital) once a day, to decide which versions to support and test. No e-mail address, username, password, license key, content, media or visitor information is sent, and the data is not linked to any customer account. The server sees this server’s IP address, uses it only to limit abuse and does not store it with the analytics. Only authorized members of the Media File Fixer team can see it, in an internal dashboard and in exports made for analysis. Turning the setting off stops all reporting; the record is deleted after 13 months without a check-in, or at once with “Delete analytics data”. Restricted server backups may hold deleted data for at most 12 months longer. See https://mediafilefixer.com/privacy-policy/."
 msgstr ""
 
 #: includes/Privacy/PrivacyPolicy.php:69
-msgid "How long it is kept"
+msgid "Optional deactivation feedback"
 msgstr ""
 
 #: includes/Privacy/PrivacyPolicy.php:70
+msgid "When an administrator deactivates Media File Fixer from the Plugins screen, a form asks why. Nothing is sent unless the administrator chooses a reason and ticks a box agreeing to send it. Then the chosen reason and, for “Other”, the text typed are sent to the Media File Fixer server (api.mediafilefixer.com, operated by Potens Digital) with a random one-time number that prevents duplicates. No website address, e-mail address, username, license or visitor information is sent. The server sees this server’s IP address, uses it only to limit abuse and does not store it with the feedback. Only authorized members of the Media File Fixer team can see it, in an internal dashboard and in exports made for analysis. Feedback is kept for 12 months and then deleted; restricted server backups may hold it for at most 12 months longer. See https://mediafilefixer.com/privacy-policy/."
+msgstr ""
+
+#: includes/Privacy/PrivacyPolicy.php:73
+msgid "How long it is kept"
+msgstr ""
+
+#: includes/Privacy/PrivacyPolicy.php:74
 msgid "Scan results, issues and repair history are kept until you remove them. Deactivating the plugin keeps everything. Deleting the plugin removes its data only if “Delete Data on Uninstall” was switched on in its settings first; your media files are never deleted."
 msgstr ""
 
@@ -2291,6 +2343,20 @@ msgstr ""
 msgid "%1$s of “%2$s”"
 msgstr ""
 
+#: includes/Rest/AnalyticsController.php:73
+msgid "The deletion request could not reach Media File Fixer. Nothing was deleted yet — please try again in a moment."
+msgstr ""
+
+#: includes/Rest/AnalyticsController.php:80
+msgid "The installation analytics sent from this site have been deleted."
+msgstr ""
+
+#: includes/Rest/AnalyticsController.php:81
+#: templates/admin/screens/settings.php:137
+#: assets/js/settings.js:141
+msgid "No installation analytics from this site are on record."
+msgstr ""
+
 #: includes/Rest/Controller.php:57
 msgid "Sorry, you are not allowed to manage Media File Fixer."
 msgstr ""
@@ -2539,13 +2605,15 @@ msgid "Feedback is optional. It is sent to the Media File Fixer server only if y
 msgstr ""
 
 #: templates/admin/deactivation-feedback.php:73
+#: templates/admin/screens/settings.php:60
 msgid "Privacy Policy"
 msgstr ""
 
 #: templates/admin/deactivation-feedback.php:73
 #: templates/admin/partials/appbar.php:59
 #: templates/admin/partials/appbar.php:65
-#: templates/admin/screens/settings.php:90
+#: templates/admin/screens/settings.php:61
+#: templates/admin/screens/settings.php:110
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -2973,12 +3041,34 @@ msgstr ""
 msgid "Settings sections"
 msgstr ""
 
-#: templates/admin/screens/settings.php:56
+#: templates/admin/screens/settings.php:50
+msgid "What is shared, only after you turn this on:"
+msgstr ""
+
+#: templates/admin/screens/settings.php:58
+msgid "The data is used only by the Media File Fixer team to improve the plugin, and is never sold or published."
+msgstr ""
+
+#: templates/admin/screens/settings.php:76
 msgid "Pro"
 msgstr ""
 
-#: templates/admin/screens/settings.php:89
+#: templates/admin/screens/settings.php:109
 msgid "Learn about Pro"
+msgstr ""
+
+#. translators: %s: date and time
+#: templates/admin/screens/settings.php:127
+#, php-format
+msgid "Installation analytics from this site are on record. Last sent: %s."
+msgstr ""
+
+#: templates/admin/screens/settings.php:128
+msgid "Installation analytics from this site are on record."
+msgstr ""
+
+#: templates/admin/screens/settings.php:134
+msgid "Delete analytics data"
 msgstr ""
 
 #: assets/js/admin.js:130
@@ -3081,4 +3171,16 @@ msgstr ""
 
 #: assets/js/settings.js:96
 msgid "Settings could not be saved. Please try again."
+msgstr ""
+
+#: assets/js/settings.js:129
+msgid "Delete the installation analytics already sent from this site? This sends one deletion request to Media File Fixer."
+msgstr ""
+
+#: assets/js/settings.js:139
+msgid "Deleted."
+msgstr ""
+
+#: assets/js/settings.js:146
+msgid "The deletion request could not be sent. Please try again."
 msgstr ""

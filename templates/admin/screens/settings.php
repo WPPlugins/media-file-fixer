@@ -44,6 +44,26 @@ $this->render( 'partials/page-header', $view );
 			<section class="mff-card mff-settings__panel" id="mff-settings-<?php echo esc_attr( $mff_section['id'] ); ?>" data-mff-section aria-labelledby="mff-settings-<?php echo esc_attr( $mff_section['id'] ); ?>-title">
 				<h2 class="mff-card__title" id="mff-settings-<?php echo esc_attr( $mff_section['id'] ); ?>-title"><?php echo esc_html( $mff_section['title'] ); ?></h2>
 
+				<?php if ( ! empty( $mff_section['intro'] ) ) : ?>
+					<div class="mff-settings__intro">
+						<p><?php echo esc_html( $mff_section['intro'] ); ?></p>
+						<p class="mff-settings__intro-heading"><?php esc_html_e( 'What is shared, only after you turn this on:', 'media-file-fixer' ); ?></p>
+						<ul class="mff-settings__list">
+							<?php foreach ( $mff_section['collected'] as $mff_item ) : ?>
+								<li><?php echo esc_html( $mff_item ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+						<p><?php echo esc_html( $mff_section['not_collected'] ); ?></p>
+						<p>
+							<?php esc_html_e( 'The data is used only by the Media File Fixer team to improve the plugin, and is never sold or published.', 'media-file-fixer' ); ?>
+							<a class="mff-link" href="<?php echo esc_url( $mff_section['privacy_url'] ); ?>" target="_blank" rel="noopener noreferrer">
+								<?php esc_html_e( 'Privacy Policy', 'media-file-fixer' ); ?>
+								<span class="screen-reader-text"><?php esc_html_e( '(opens in a new tab)', 'media-file-fixer' ); ?></span>
+							</a>
+						</p>
+					</div>
+				<?php endif; ?>
+
 				<?php foreach ( $mff_section['fields'] as $mff_field ) : ?>
 					<?php
 					$mff_field_id = 'mff-setting-' . $mff_field['id'];
@@ -94,6 +114,31 @@ $this->render( 'partials/page-header', $view );
 						</div>
 					</div>
 				<?php endforeach; ?>
+
+				<?php if ( isset( $mff_section['status'] ) ) : ?>
+					<div class="mff-settings__record" data-mff-analytics>
+						<p class="mff-help"><?php echo esc_html( $mff_section['withdrawal'] ); ?></p>
+						<?php if ( $mff_section['status']['has_record'] ) : ?>
+							<p class="mff-help" data-mff-analytics-state>
+								<?php
+								echo esc_html(
+									$mff_section['status']['last_success'] > 0
+										/* translators: %s: date and time */
+										? sprintf( __( 'Installation analytics from this site are on record. Last sent: %s.', 'media-file-fixer' ), wp_date( get_option( 'date_format', 'F j, Y' ) . ' ' . get_option( 'time_format', 'g:i a' ), $mff_section['status']['last_success'] ) )
+										: __( 'Installation analytics from this site are on record.', 'media-file-fixer' )
+								);
+								?>
+							</p>
+							<button type="button" class="mff-btn mff-btn--secondary" data-mff-analytics-delete>
+								<?php $this->icon( 'x' ); ?>
+								<span><?php esc_html_e( 'Delete analytics data', 'media-file-fixer' ); ?></span>
+							</button>
+						<?php else : ?>
+							<p class="mff-help" data-mff-analytics-state><?php esc_html_e( 'No installation analytics from this site are on record.', 'media-file-fixer' ); ?></p>
+						<?php endif; ?>
+						<p class="mff-inline-notice" data-mff-analytics-status role="status" aria-live="polite" hidden></p>
+					</div>
+				<?php endif; ?>
 			</section>
 		<?php endforeach; ?>
 

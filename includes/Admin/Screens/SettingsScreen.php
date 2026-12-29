@@ -10,6 +10,7 @@ namespace MediaFileFixer\Admin\Screens;
 use MediaFileFixer\Admin\Pages;
 use MediaFileFixer\Admin\UpgradePrompts;
 use MediaFileFixer\Admin\ViewRenderer;
+use MediaFileFixer\Analytics\InstallationAnalytics;
 use MediaFileFixer\Core\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -34,16 +35,25 @@ final class SettingsScreen extends AbstractScreen {
 	private $upgrade_prompts;
 
 	/**
+	 * Installation analytics (optional, consented).
+	 *
+	 * @var InstallationAnalytics|null
+	 */
+	private $analytics;
+
+	/**
 	 * Constructor.
 	 *
-	 * @param ViewRenderer   $renderer        Template renderer.
-	 * @param Settings       $settings        Settings repository.
-	 * @param UpgradePrompts $upgrade_prompts Upgrade prompts.
+	 * @param ViewRenderer               $renderer        Template renderer.
+	 * @param Settings                   $settings        Settings repository.
+	 * @param UpgradePrompts             $upgrade_prompts Upgrade prompts.
+	 * @param InstallationAnalytics|null $analytics       Installation analytics.
 	 */
-	public function __construct( ViewRenderer $renderer, Settings $settings, UpgradePrompts $upgrade_prompts ) {
+	public function __construct( ViewRenderer $renderer, Settings $settings, UpgradePrompts $upgrade_prompts, ?InstallationAnalytics $analytics = null ) {
 		parent::__construct( $renderer );
 		$this->settings        = $settings;
 		$this->upgrade_prompts = $upgrade_prompts;
+		$this->analytics       = $analytics;
 	}
 
 	/**
@@ -137,6 +147,31 @@ final class SettingsScreen extends AbstractScreen {
 			$advanced[] = $this->toggle( $key, $schema[ $key ], $values[ $key ] );
 		}
 
+		$status = null === $this->analytics ? array(
+			'consented'    => (bool) $values[ Settings::ANALYTICS ],
+			'has_record'   => false,
+			'last_success' => 0,
+		) : $this->analytics->status();
+
+		$help = array(
+			'id'            => 'analytics',
+			'label'         => __( 'Help Improve', 'media-file-fixer' ),
+			'title'         => __( 'Help Improve Media File Fixer', 'media-file-fixer' ),
+			'icon'          => 'lightbulb',
+			'intro'         => __( 'You can choose to share a few technical facts about this installation with Media File Fixer. It helps us see which WordPress and PHP versions to support and test, and whether updates are being adopted. Sharing is optional and off unless you turn it on; every feature works the same either way, and no account or registration is needed.', 'media-file-fixer' ),
+			'collected'     => array(
+				__( 'This site’s domain (for example example.com) — never a page address, path or query string', 'media-file-fixer' ),
+				__( 'A random installation ID created by the plugin', 'media-file-fixer' ),
+				__( 'The Media File Fixer, WordPress and PHP versions, and whether Free or Pro is installed', 'media-file-fixer' ),
+				__( 'When the plugin is activated or deactivated, and a daily check-in; the times are recorded by our server', 'media-file-fixer' ),
+			),
+			'not_collected' => __( 'Never sent: e-mail addresses, usernames, passwords, license keys, content, media files or their addresses, or anything about your visitors. The data is not linked to any customer account or license.', 'media-file-fixer' ),
+			'withdrawal'    => __( 'Turning this off stops all reporting immediately. Data already sent stops updating and is removed automatically after 13 months without a check-in — or delete it now with the button below, which sends one deletion request.', 'media-file-fixer' ),
+			'privacy_url'   => 'https://mediafilefixer.com/privacy-policy/',
+			'status'        => $status,
+			'fields'        => array( $this->toggle( Settings::ANALYTICS, $schema[ Settings::ANALYTICS ], $values[ Settings::ANALYTICS ] ) ),
+		);
+
 		return array(
 			'title'       => __( 'Settings', 'media-file-fixer' ),
 			'subtitle'    => __( 'Configure how Media File Fixer scans and manages your media files.', 'media-file-fixer' ),
@@ -150,6 +185,7 @@ final class SettingsScreen extends AbstractScreen {
 					'icon'   => 'settings',
 					'fields' => $general,
 				),
+				$help,
 				array(
 					'id'     => 'advanced',
 					'label'  => __( 'Advanced', 'media-file-fixer' ),

@@ -7,6 +7,8 @@
 
 namespace MediaFileFixer\Core;
 
+use MediaFileFixer\Analytics\AnalyticsClient;
+use MediaFileFixer\Analytics\InstallationAnalytics;
 use MediaFileFixer\Contracts\LoggerInterface;
 use MediaFileFixer\Contracts\ServiceProviderInterface;
 use MediaFileFixer\Database\DatabaseStatus;
@@ -55,6 +57,13 @@ final class CoreServiceProvider implements ServiceProviderInterface {
 						return (bool) $settings->get( 'debug_logging' );
 					}
 				);
+			}
+		);
+
+		$container->set(
+			InstallationAnalytics::class,
+			static function ( Container $c ): InstallationAnalytics {
+				return new InstallationAnalytics( $c->get( Settings::class ), new AnalyticsClient(), $c->get( LoggerInterface::class ) );
 			}
 		);
 
@@ -129,6 +138,10 @@ final class CoreServiceProvider implements ServiceProviderInterface {
 		if ( is_admin() ) {
 			$container->get( PrivacyPolicy::class )->register_hooks();
 		}
+
+		// Optional installation analytics: hooks only (the daily cron event, the setting changing and
+		// the upgrade routine). Nothing here makes a request on a page load.
+		$container->get( InstallationAnalytics::class )->register_hooks();
 
 		// When a multisite site is deleted, drop its Media File Fixer tables along with core tables.
 		add_filter(

@@ -33,6 +33,7 @@ final class Uninstaller {
 			Migrator::VERSION_OPTION,
 			Migrator::LOCK_OPTION,
 			'media_file_fixer_scan_start_lock',
+			\MediaFileFixer\Analytics\InstallationAnalytics::OPTION,
 		);
 	}
 

@@ -26,7 +26,7 @@ final class Deactivator {
 	 * @return string[]
 	 */
 	public static function scheduled_hooks(): array {
-		return array( 'media_file_fixer_run_scan' );
+		return array( 'media_file_fixer_run_scan', \MediaFileFixer\Analytics\InstallationAnalytics::HOOK );
 	}
 
 	/**
@@ -35,6 +35,16 @@ final class Deactivator {
 	 * @return void
 	 */
 	public static function deactivate(): void {
+		// Report the deactivation first, when (and only when) analytics are switched on. Bounded by a
+		// short timeout, never retried, and never allowed to stop the deactivation.
+		try {
+			if ( class_exists( Plugin::class, false ) && Plugin::instance()->container()->has( \MediaFileFixer\Analytics\InstallationAnalytics::class ) ) {
+				Plugin::instance()->container()->get( \MediaFileFixer\Analytics\InstallationAnalytics::class )->deactivated();
+			}
+		} catch ( \Throwable $exception ) {
+			unset( $exception );
+		}
+
 		foreach ( self::scheduled_hooks() as $hook ) {
 			wp_unschedule_hook( $hook );
 		}
